@@ -71,53 +71,27 @@ export default function Footer() {
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 1.5,
                 textDecoration: 'none',
-                mb: 2.5,
+                mb: 3,
               }}
             >
               <Box
+                component="img"
+                src="/Images/image copy.png"
+                alt="NextGen Academy"
                 sx={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #A855F7 0%, #00F2FE 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 4px 20px rgba(168, 85, 247, 0.4)',
+                  width: { xs: 200, sm: 260, md: 300 },
+                  height: 'auto',
+                  maxHeight: { xs: 85, md: 105 },
+                  objectFit: 'contain',
+                  display: 'block',
+                  filter: 'drop-shadow(0 0 18px rgba(168, 85, 247, 0.6)) contrast(1.15) brightness(1.2)',
+                  transition: 'transform 0.3s ease',
+                  '&:hover': {
+                    transform: 'scale(1.03)',
+                  },
                 }}
-              >
-                <GraduationCap color="#040217" size={26} strokeWidth={2.5} />
-              </Box>
-              <Box>
-                <Typography
-                  variant="h5"
-                  sx={{
-                    fontWeight: 800,
-                    fontSize: { xs: '1.25rem', md: '1.45rem' },
-                    letterSpacing: '-0.02em',
-                    color: '#FFFFFF',
-                    lineHeight: 1.1,
-                  }}
-                >
-                  NEXTGEN <Box component="span" sx={{ color: '#FFCC33' }}>ACADEMY</Box>
-                </Typography>
-                <Typography
-                  variant="caption"
-                  sx={{
-                    color: '#94A3B8',
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
-                    fontSize: '0.68rem',
-                    fontWeight: 700,
-                    display: 'block',
-                    mt: 0.3,
-                  }}
-                >
-                  Tech Excellence & Careers
-                </Typography>
-              </Box>
+              />
             </Box>
 
             <Typography

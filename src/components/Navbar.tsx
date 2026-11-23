@@ -117,7 +117,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
         }}
       >
         <Container maxWidth="xl">
-          <Toolbar disableGutters sx={{ justifyContent: 'space-between', height: { xs: 70, md: 80 } }}>
+          <Toolbar disableGutters sx={{ justifyContent: 'space-between', height: { xs: 80, md: 96 } }}>
             {/* Brand Logo */}
             <Box
               component="a"
@@ -125,56 +125,29 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
               sx={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 1.5,
                 textDecoration: 'none',
               }}
             >
               <Box
+                component="img"
+                src="/Images/image copy.png"
+                alt="NextGen Academy"
                 sx={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #A855F7 0%, #00F2FE 100%)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  boxShadow: '0 4px 20px rgba(168, 85, 247, 0.4)',
+                  width: { xs: 170, sm: 220, md: 260 },
+                  height: 'auto',
+                  maxHeight: { xs: 68, md: 84 },
+                  objectFit: 'contain',
+                  display: 'block',
+                  filter:
+                    mode === 'dark'
+                      ? 'drop-shadow(0 0 16px rgba(168, 85, 247, 0.6)) contrast(1.15) brightness(1.2)'
+                      : 'contrast(1.05)',
+                  transition: 'transform 0.3s ease',
+                  '&:hover': {
+                    transform: 'scale(1.03)',
+                  },
                 }}
-              >
-                <GraduationCap color="#040217" size={26} strokeWidth={2.5} />
-              </Box>
-              <Box>
-                <Typography
-                  variant="h5"
-                  sx={{
-                    fontWeight: 800,
-                    fontSize: { xs: '1.25rem', md: '1.45rem' },
-                    letterSpacing: '-0.02em',
-                    background:
-                      mode === 'dark'
-                        ? 'linear-gradient(135deg, #FFFFFF 40%, #C084FC 100%)'
-                        : 'linear-gradient(135deg, #0F172A 40%, #9333EA 100%)',
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                    lineHeight: 1.1,
-                  }}
-                >
-                  NEXTGEN <span style={{ color: '#A855F7' }}>ACADEMY</span>
-                </Typography>
-                <Typography
-                  variant="caption"
-                  sx={{
-                    fontSize: '0.68rem',
-                    fontWeight: 600,
-                    letterSpacing: '0.12em',
-                    color: theme.palette.text.secondary,
-                    display: 'block',
-                    textTransform: 'uppercase',
-                  }}
-                >
-                  Software Dev & QA Excellence
-                </Typography>
-              </Box>
+              />
             </Box>
 
             {/* Desktop Navigation Links with Framer Motion Sliding Transition */}
