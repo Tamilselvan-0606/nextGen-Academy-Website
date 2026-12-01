@@ -40,3 +40,15 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: #A855F7;
 }
+
+/* Remove browser autofill blue background */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #F5E8D5 inset !important;
+  -webkit-text-fill-color: #0A0A0A !important;
+  transition: background-color 5000s ease-in-out 0s;
+}

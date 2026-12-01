@@ -47,7 +47,7 @@ export default function Home() {
       <LearningJourneySection />
 
       {/* AI Assistance Section */}
-      <AiAssistanceSection onOpenEnrollModal={handleOpenEnroll} />
+      <AiAssistanceSection />
 
       {/* What You'll Experience & Testimonials Section */}
       <ExperienceSection />

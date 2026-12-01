@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Serve index.html inside directory if present
+  DirectoryIndex index.html
+
+  # Do not alter existing files or directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # If an .html file exists, rewrite to it (e.g. /reach-us -> /reach-us.html)
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.*)/?$ $1.html [L]
+
+  # Fallback all other client-side routes to root index.html
+  RewriteRule ^ /index.html [L]
+</IfModule>
