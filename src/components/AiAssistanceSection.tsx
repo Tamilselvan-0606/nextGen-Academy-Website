@@ -1,187 +1,208 @@
 'use client';
 
 import React from 'react';
-import { Box, Container, Typography, Grid, Paper, Button, Chip } from '@mui/material';
-import { ShieldCheck, Award, Zap, ArrowRight, UserCheck, Briefcase, FileCode2, MessagesSquare } from 'lucide-react';
+import { Box, Container, Typography, Grid, Paper } from '@mui/material';
+import {
+  MessagesSquare,
+  BookOpen,
+  Sparkles,
+  Code2,
+} from 'lucide-react';
 
-interface AiAssistanceSectionProps {
-  onOpenEnrollModal: (courseId?: string) => void;
-}
+const AI_STEPS = [
+  {
+    step: '01',
+    action: 'Ask',
+    desc: 'Get answers to your questions whenever you get stuck.',
+    icon: MessagesSquare,
+  },
+  {
+    step: '02',
+    action: 'Understand',
+    desc: 'Turn complicated concepts into simple, practical explanations.',
+    icon: BookOpen,
+  },
+  {
+    step: '03',
+    action: 'Experiment',
+    desc: 'Explore ideas, approaches, and solutions with AI.',
+    icon: Sparkles,
+  },
+  {
+    step: '04',
+    action: 'Build',
+    desc: "Apply what you've learned and turn ideas into real-world projects.",
+    icon: Code2,
+  },
+];
 
-export default function AiAssistanceSection({ onOpenEnrollModal }: AiAssistanceSectionProps) {
+export default function AiAssistanceSection() {
   return (
-    <Box id="ai-assistance" sx={{ py: { xs: 8, md: 12 }, backgroundColor: '#1A1A1A', color: '#FFFFFF', borderTop: '1px solid rgba(255, 255, 255, 0.08)', borderBottom: '1px solid rgba(255, 255, 255, 0.08)' }}>
-      <Container maxWidth="xl" sx={{ px: { xs: 4, sm: 8, md: 12, lg: 16 } }}>
-        <Grid container spacing={6} sx={{ alignItems: 'flex-start' }}>
-          {/* Left Header Content */}
-          <Grid size={{ xs: 12, lg: 5 }}>
-            {/* Dual-Tone Main Title matching reference image */}
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
-                fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.3rem' },
-                lineHeight: 1.15,
-                mb: 1.5,
-                color: '#FFFFFF',
-                fontFamily: "'Inter', 'Inter Fallback', sans-serif",
-              }}
-            >
-              A Smarter Way to{' '}
-              <Box component="span" sx={{ color: '#FFCC33' }}>
-                Learn Technology.
-              </Box>
-            </Typography>
+    <Box
+      id="ai-assistance"
+      component="section"
+      sx={{
+        py: { xs: 7, md: 10 },
+        backgroundColor: '#F2E4D3',
+        color: '#0A0A0A',
+      }}
+    >
+      <Container maxWidth="xl" sx={{ px: { xs: 3, sm: 6, md: 10, lg: 12 } }}>
+        {/* Centered Header Block matching Reference Image & About Us Theme */}
+        <Box sx={{ textAlign: 'center', maxWidth: 760, mx: 'auto', mb: { xs: 5, md: 6 } }}>
+          {/* Navy Pill Badge */}
+          <Box
+            sx={{
+              display: 'inline-block',
+              backgroundColor: '#1a1a1a',
+              color: '#FFFFFF',
+              borderRadius: '999px',
+              px: 2.4,
+              py: 0.65,
+              mb: 2.2,
+              fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.1em',
+              textTransform: 'uppercase',
+            }}
+          >
+            LEARNING JOURNEY STEPS
+          </Box>
 
-            {/* Gold Underline Accent Bar */}
-            <Box
-              sx={{
-                width: 70,
-                height: 4,
-                mb: 3.5,
-                borderRadius: 2,
-                background: 'linear-gradient(90deg, #FFCC33 0%, #E5B869 100%)',
-                boxShadow: '0 2px 8px rgba(255, 204, 51, 0.4)',
-              }}
-            />
-            <Typography variant="h6" sx={{ color: '#F1F5F9', mb: 2, fontWeight: 700, fontSize: '1.15rem' }}>
-              Imagine having a learning companion available whenever you need one.
-            </Typography>
-            <Typography variant="body1" sx={{ color: '#94A3B8', mb: 4, fontWeight: 400, lineHeight: 1.7 }}>
-              With NextGen Academy&apos;s AI-assisted learning experience, you can ask questions, explore concepts, troubleshoot code, generate ideas, and receive guidance throughout your development journey.
-            </Typography>
-
-            <Button
-              variant="contained"
-              size="large"
-              endIcon={<ArrowRight size={18} color="#FFCC33" />}
-              onClick={() => onOpenEnrollModal()}
-              sx={{
-                py: 1.4,
-                px: 3.5,
-                fontSize: '0.975rem',
-                fontWeight: 700,
-                borderRadius: '8px',
-                background: 'linear-gradient(135deg, #1A1038 0%, #120A2B 100%)',
-                color: '#FFCC33',
-                border: '1.5px solid #FFCC33',
-                boxShadow: '0 4px 14px rgba(10, 5, 25, 0.4)',
-                transition: 'all 0.25s ease',
-                '&:hover': {
-                  background: 'linear-gradient(135deg, #24144E 0%, #180D38 100%)',
-                  borderColor: '#FFE066',
-                  boxShadow: '0 6px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 204, 51, 0.25)',
-                },
-              }}
-            >
-              Explore AI Learning Hub
-            </Button>
-          </Grid>
-
-          {/* Right Journey Stepper Flow */}
-          <Grid size={{ xs: 12, lg: 7 }}>
-            <Box sx={{ mb: 3 }}>
-              <Typography
-                variant="overline"
-                sx={{
-                  fontWeight: 800,
-                  letterSpacing: '0.15em',
-                  color: '#FFCC33',
-                  fontSize: '0.85rem',
-                  display: 'block',
-                  mb: 0.5,
-                }}
-              >
-                LEARNING JOURNEY STEPS
-              </Typography>
-              <Typography
-                variant="h4"
-                sx={{
-                  fontWeight: 900,
-                  color: '#FFFFFF',
-                  fontSize: { xs: '1.5rem', md: '1.8rem' },
-                }}
-              >
-                Ask. Understand. Experiment. Build.
-              </Typography>
+          {/* Main Heading */}
+          <Typography
+            variant="h2"
+            sx={{
+              fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+              fontWeight: 700,
+              fontSize: { xs: '1.95rem', sm: '2.5rem', md: '2.9rem' },
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em',
+              color: '#0A0A0A',
+            }}
+          >
+            A Smarter Way to{' '}
+            <Box component="span" sx={{ color: '#bd9c18' }}>
+              Learn Technology.
             </Box>
+          </Typography>
 
-            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
-              {[
-                {
-                  step: '01',
-                  action: 'Ask',
-                  desc: 'Get answers to your questions whenever you get stuck.',
-                },
-                {
-                  step: '02',
-                  action: 'Understand',
-                  desc: 'Turn complicated concepts into simple, practical explanations.',
-                },
-                {
-                  step: '03',
-                  action: 'Experiment',
-                  desc: 'Explore ideas, approaches, and solutions with AI.',
-                },
-                {
-                  step: '04',
-                  action: 'Build',
-                  desc: "Apply what you've learned and turn ideas into real-world projects.",
-                },
-              ].map((item, idx) => (
+          {/* Short Accent Divider Line */}
+          <Box
+            sx={{
+              width: 48,
+              height: 3,
+              backgroundColor: '#1a1a1a',
+              borderRadius: 2,
+              mx: 'auto',
+              my: 2,
+            }}
+          />
+
+          <Typography
+            variant="h6"
+            sx={{
+              fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+              fontWeight: 600,
+              color: '#bd9c18',
+              fontSize: { xs: '1.02rem', md: '1.15rem' },
+              mb: 1.2,
+            }}
+          >
+            Ask. Understand. Experiment. Build.
+          </Typography>
+
+          <Typography
+            variant="body1"
+            sx={{
+              fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+              color: '#475569',
+              fontSize: { xs: '0.94rem', md: '1rem' },
+              fontWeight: 500,
+              lineHeight: 1.7,
+            }}
+          >
+            Imagine having a learning companion available whenever you need one. With NextGen Academy&apos;s AI-assisted learning experience, you can ask questions, explore concepts, troubleshoot code, generate ideas, and receive guidance throughout your development journey.
+          </Typography>
+        </Box>
+
+        {/* 4 Equal-Height Deep Navy Cards matching Reference Image */}
+        <Grid container spacing={3}>
+          {AI_STEPS.map((item) => {
+            const IconComp = item.icon;
+
+            return (
+              <Grid key={item.step} size={{ xs: 12, sm: 6, lg: 3 }}>
                 <Paper
-                  key={idx}
-                  elevation={6}
+                  elevation={0}
                   sx={{
-                    p: 3,
-                    borderRadius: '16px',
-                    background: 'linear-gradient(135deg, #120A2B 0%, #1A1736 50%, #0D061F 100%)',
+                    p: 3.5,
+                    height: '100%',
+                    borderRadius: '10px',
+                    backgroundColor: '#1a1a1a',
                     color: '#FFFFFF',
-                    border: '1px solid rgba(181, 96, 248, 0.25)',
-                    boxShadow: '0 10px 30px rgba(0, 0, 0, 0.4)',
+                    border: '1px solid rgba(255, 255, 255, 0.14)',
+                    boxShadow: '0 14px 36px rgba(11, 36, 113, 0.24)',
                     display: 'flex',
-                    alignItems: 'center',
-                    gap: 2.5,
-                    transition: 'all 0.3s ease',
+                    flexDirection: 'column',
+                    transition: 'transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease',
                     '&:hover': {
-                      transform: 'translateX(6px)',
-                      borderColor: '#FFCC33',
+                      transform: 'translateY(-4px)',
+                      backgroundColor: '#2a2a2a',
+                      boxShadow: '0 20px 44px rgba(11, 36, 113, 0.34)',
                     },
                   }}
                 >
-                  <Typography
-                    variant="h6"
+                  {/* White Circular Icon Badge */}
+                  <Box
                     sx={{
-                      fontWeight: 900,
-                      color: '#C084FC',
-                      fontSize: '1.25rem',
-                      minWidth: 44,
-                      width: 44,
-                      height: 44,
+                      width: 48,
+                      height: 48,
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(181, 96, 248, 0.15)',
+                      backgroundColor: '#FFFFFF',
+                      color: '#bd9c18',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
+                      mb: 2.5,
                       flexShrink: 0,
-                      border: '1px solid rgba(181, 96, 248, 0.3)',
                     }}
                   >
-                    {item.step}
+                    <IconComp size={22} strokeWidth={1.9} />
+                  </Box>
+
+                  {/* Card Title */}
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      fontWeight: 700,
+                      color: '#bd9c18',
+                      fontSize: '1.12rem',
+                      mb: 1.2,
+                    }}
+                  >
+                    {item.step}. {item.action}
                   </Typography>
 
-                  <Box sx={{ flexGrow: 1 }}>
-                    <Typography variant="h6" sx={{ fontWeight: 800, color: '#FFCC33', fontSize: '1.15rem', mb: 0.5 }}>
-                      {item.action}
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#CBD5E1', fontSize: '0.925rem', lineHeight: 1.5 }}>
-                      {item.desc}
-                    </Typography>
-                  </Box>
+                  {/* Card Description */}
+                  <Typography
+                    variant="body2"
+                    sx={{
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      color: '#E2E8F0',
+                      fontSize: '0.9rem',
+                      fontWeight: 500,
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    {item.desc}
+                  </Typography>
                 </Paper>
-              ))}
-            </Box>
-          </Grid>
+              </Grid>
+            );
+          })}
         </Grid>
       </Container>
     </Box>

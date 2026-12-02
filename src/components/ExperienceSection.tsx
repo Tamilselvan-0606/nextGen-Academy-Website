@@ -1,234 +1,270 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Box,
   Container,
   Typography,
   Grid,
   Paper,
-  Slider,
-  Chip,
-  Avatar,
-  Rating,
-  Accordion,
-  AccordionSummary,
-  AccordionDetails,
-  useTheme,
+  Button,
 } from '@mui/material';
-import { motion } from 'framer-motion';
-import { TrendingUp, Sparkles, Rocket, Search, Code, CheckCircle, BookOpen, Laptop, Wrench, Users, ArrowRight, ChevronDown, HelpCircle } from 'lucide-react';
-import { ACADEMY_STATS, HIRING_PARTNERS, TESTIMONIALS, FAQS } from '@/data/academyData';
-import { useColorMode } from '@/theme/ThemeRegistry';
+import { Check, BookOpen, Laptop, Wrench, Users } from 'lucide-react';
+import { FAQS } from '@/data/academyData';
 
 export default function ExperienceSection() {
-  const theme = useTheme();
-  const { mode } = useColorMode();
-  const isDark = mode === 'dark';
-
-  const [currentSalary, setCurrentSalary] = useState<number>(4); // in LPA
-
-  // Average NextGen graduate receives 180% to 220% hike
-  const projectedSalary = Math.round(currentSalary * 2.8 * 10) / 10;
-  const salaryHike = Math.round(((projectedSalary - currentSalary) / currentSalary) * 100);
-
   return (
     <>
-      {/* WHAT YOU'LL EXPERIENCE / STRUCTURED LEARNING SECTION (Purple Theme BG) */}
+      {/* WHAT YOU'LL EXPERIENCE / STRUCTURED LEARNING SECTION */}
       <Box
         id="methodology"
+        component="section"
         sx={{
-          py: { xs: 8, md: 12 },
-          background: 'linear-gradient(135deg, #120A2B 0%, #1A1736 50%, #0D061F 100%)',
-          color: '#FFFFFF',
+          py: { xs: 8, md: 11 },
+          backgroundColor: '#FFFFFF',
+          color: '#0A0A0A',
         }}
       >
-        <Container maxWidth="xl" sx={{ px: { xs: 4, sm: 8, md: 12, lg: 16 } }}>
-          {/* Header */}
-          <Box sx={{ textAlign: 'center', maxWidth: 850, mx: 'auto', mb: 7 }}>
-            <Typography
-              variant="h2"
-              sx={{
-                fontWeight: 800,
-                fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.4rem' },
-                mb: 1.5,
-                color: '#FFFFFF',
-                fontFamily: "'Inter', 'Inter Fallback', sans-serif",
-              }}
-            >
-              More Than Just{' '}
-              <Box component="span" sx={{ color: '#FFCC33' }}>
-                Classroom Training.
-              </Box>
-            </Typography>
-
-            {/* Gold Underline Accent Bar */}
-            <Box
-              sx={{
-                width: 70,
-                height: 4,
-                mx: 'auto',
-                mb: 3,
-                borderRadius: 2,
-                background: 'linear-gradient(90deg, #FFCC33 0%, #E5B869 100%)',
-                boxShadow: '0 2px 8px rgba(255, 204, 51, 0.4)',
-              }}
-            />
-            <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.05rem', lineHeight: 1.7, maxWidth: 780, mx: 'auto' }}>
-              At NextGen Academy, learning doesn&apos;t stop when the class ends. We create an environment where you can learn, practice, build, experiment, get guidance, and grow at every stage of your journey.
-            </Typography>
-          </Box>
-
-          {/* Main Structured Learning Feature Showcase Box */}
-          <Paper
-            elevation={8}
-            sx={{
-              p: { xs: 3.5, sm: 5, md: 6 },
-              borderRadius: '24px',
-              backgroundColor: '#242424',
-              color: '#FFFFFF',
-              border: '1px solid rgba(255, 255, 255, 0.12)',
-              boxShadow: '0 16px 45px rgba(0, 0, 0, 0.45)',
-            }}
-          >
-            <Grid container spacing={5} sx={{ alignItems: 'center' }}>
-              {/* Left Column: Heading & Description */}
-              <Grid size={{ xs: 12, lg: 6.5 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
-                  <Typography variant="h4" component="span" sx={{ fontSize: '2rem' }}>
-                    📚
-                  </Typography>
-                  <Typography
-                    variant="h4"
-                    sx={{
-                      fontWeight: 800,
-                      color: '#FFFFFF',
-                      fontSize: { xs: '1.5rem', sm: '1.9rem', md: '2.1rem' },
-                    }}
-                  >
-                    Structured Learning
-                  </Typography>
-                </Box>
-
-                <Typography
-                  variant="h6"
+        <Container maxWidth="xl" sx={{ px: { xs: 3, sm: 6, md: 10, lg: 12 } }}>
+          {/* 2-Column Split Layout matching Reference Image */}
+          <Grid container spacing={{ xs: 5, md: 7 }} sx={{ alignItems: 'center' }}>
+            {/* Left Column: Student Group Image + Floating Yellow Badge */}
+            <Grid size={{ xs: 12, lg: 6 }}>
+              <Box sx={{ position: 'relative' }}>
+                <Box
+                  component="img"
+                  src="/Images/image-students.jpg"
+                  alt="NextGen Academy Students Collaborating"
                   sx={{
-                    fontWeight: 700,
-                    color: '#FFCC33',
-                    mb: 2,
-                    fontSize: { xs: '1.1rem', sm: '1.25rem' },
+                    width: '100%',
+                    height: { xs: 300, sm: 390, md: 440 },
+                    objectFit: 'cover',
+                    borderRadius: '14px',
+                    display: 'block',
+                    boxShadow: '0 20px 45px rgba(15, 23, 42, 0.12)',
                   }}
-                >
-                  A Clear Path From Fundamentals to Advanced Skills
-                </Typography>
+                />
 
-                <Typography
-                  variant="body1"
-                  sx={{
-                    color: '#CBD5E1',
-                    fontSize: { xs: '0.98rem', sm: '1.05rem' },
-                    lineHeight: 1.75,
-                    mb: 3,
-                  }}
-                >
-                  Follow a carefully structured learning journey designed to take you from the basics to real-world development. Each concept builds on the previous one, helping you develop a strong technical foundation without feeling overwhelmed.
-                </Typography>
-              </Grid>
-
-              {/* Right Column: "You'll experience" Cards List */}
-              <Grid size={{ xs: 12, lg: 5.5 }}>
+                {/* Floating Amber/Gold Badge Card */}
                 <Box
                   sx={{
-                    backgroundColor: '#1E1E1E',
-                    p: { xs: 3, sm: 3.5 },
-                    borderRadius: '16px',
-                    border: '1px solid rgba(181, 96, 248, 0.25)',
-                    boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)',
+                    position: 'absolute',
+                    right: { xs: 16, sm: 24 },
+                    bottom: { xs: 16, sm: 24 },
+                    backgroundColor: '#F59E0B',
+                    color: '#0A0A0A',
+                    borderRadius: '12px',
+                    px: { xs: 2.5, sm: 3 },
+                    py: { xs: 2, sm: 2.4 },
+                    textAlign: 'center',
+                    boxShadow: '0 14px 32px rgba(245, 158, 11, 0.35)',
+                    minWidth: { xs: 120, sm: 145 },
                   }}
                 >
                   <Typography
-                    variant="subtitle1"
                     sx={{
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
                       fontWeight: 800,
-                      color: '#FFCC33',
-                      mb: 2.5,
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 1,
-                      fontSize: '1.08rem',
+                      fontSize: { xs: '1.65rem', sm: '2rem' },
+                      lineHeight: 1.05,
+                      color: '#0A0A0A',
+                      mb: 0.4,
                     }}
                   >
-                    <Sparkles size={20} color="#FFCC33" />
-                    You&apos;ll experience:
+                    100%
                   </Typography>
-
-                  <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.8 }}>
-                    {[
-                      'Step-by-step curriculum',
-                      'Beginner-friendly fundamentals',
-                      'Advanced concepts',
-                      'Technology-focused modules',
-                      'Practical learning progression',
-                    ].map((item, i) => (
-                      <Box
-                        key={i}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 1.5,
-                          p: 1.2,
-                          px: 1.8,
-                          borderRadius: '10px',
-                          backgroundColor: 'rgba(181, 96, 248, 0.08)',
-                          border: '1px solid rgba(181, 96, 248, 0.18)',
-                          transition: 'all 0.2s ease',
-                          '&:hover': {
-                            backgroundColor: 'rgba(181, 96, 248, 0.15)',
-                            transform: 'translateX(4px)',
-                          },
-                        }}
-                      >
-                        <Box
-                          sx={{
-                            width: 24,
-                            height: 24,
-                            borderRadius: '50%',
-                            backgroundColor: '#B560F8',
-                            color: '#FFFFFF',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0,
-                            fontWeight: 800,
-                            fontSize: '0.75rem',
-                          }}
-                        >
-                          ✓
-                        </Box>
-                        <Typography
-                          variant="body1"
-                          sx={{
-                            fontWeight: 700,
-                            color: '#FFFFFF',
-                            fontSize: { xs: '0.92rem', sm: '1rem' },
-                          }}
-                        >
-                          {item}
-                        </Typography>
-                      </Box>
-                    ))}
-                  </Box>
+                  <Typography
+                    sx={{
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      fontWeight: 700,
+                      fontSize: { xs: '0.78rem', sm: '0.85rem' },
+                      lineHeight: 1.3,
+                      color: '#0A0A0A',
+                    }}
+                  >
+                    Personal
+                    <br />
+                    Attention
+                  </Typography>
                 </Box>
-              </Grid>
+              </Box>
             </Grid>
-          </Paper>
 
-          {/* 4-Column Feature Experience Cards Grid */}
-          <Grid container spacing={3.5} sx={{ mt: 5 }}>
+            {/* Right Column: Existing Content Styled with Hero Font & Theme */}
+            <Grid size={{ xs: 12, lg: 6 }}>
+              {/* Eyebrow Label matching Hero Section */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 1.5 }}>
+                <Box
+                  sx={{
+                    width: 18,
+                    height: 3,
+                    borderRadius: 2,
+                    backgroundColor: '#F59E0B',
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography
+                  variant="overline"
+                  sx={{
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.12em',
+                    color: '#475569',
+                    lineHeight: 1,
+                  }}
+                >
+                  STRUCTURED LEARNING
+                </Typography>
+              </Box>
+
+              {/* Main Heading */}
+              <Typography
+                variant="h2"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: { xs: '1.95rem', sm: '2.5rem', md: '2.85rem' },
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.02em',
+                  color: '#0A0A0A',
+                  mb: 1.2,
+                  fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                }}
+              >
+                More Than Just{' '}
+                <Box component="span" sx={{ color: '#bd9c18' }}>
+                  Classroom Training.
+                </Box>
+              </Typography>
+
+              {/* Subheading */}
+              <Typography
+                variant="h6"
+                sx={{
+                  fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                  fontWeight: 600,
+                  color: '#bd9c18',
+                  fontSize: { xs: '1.02rem', sm: '1.15rem' },
+                  mb: 2,
+                }}
+              >
+                A Clear Path From Fundamentals to Advanced Skills
+              </Typography>
+
+              {/* Existing Body Copy */}
+              <Typography
+                variant="body1"
+                sx={{
+                  color: '#475569',
+                  fontSize: { xs: '0.95rem', sm: '1rem' },
+                  lineHeight: 1.7,
+                  fontWeight: 500,
+                  mb: 1.8,
+                }}
+              >
+                At NextGen Academy, learning doesn&apos;t stop when the class ends. We create an environment where you can learn, practice, build, experiment, get guidance, and grow at every stage of your journey.
+              </Typography>
+
+              <Typography
+                variant="body1"
+                sx={{
+                  color: '#475569',
+                  fontSize: { xs: '0.95rem', sm: '1rem' },
+                  lineHeight: 1.7,
+                  fontWeight: 500,
+                  mb: 3,
+                }}
+              >
+                Follow a carefully structured learning journey designed to take you from the basics to real-world development. Each concept builds on the previous one, helping you develop a strong technical foundation without feeling overwhelmed.
+              </Typography>
+
+              {/* "You'll experience:" Checklist */}
+              <Typography
+                variant="subtitle2"
+                sx={{
+                  fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                  fontWeight: 700,
+                  color: '#0A0A0A',
+                  fontSize: '0.92rem',
+                  mb: 1.5,
+                }}
+              >
+                You&apos;ll experience:
+              </Typography>
+
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.3, mb: 3.5 }}>
+                {[
+                  'Step-by-step curriculum',
+                  'Beginner-friendly fundamentals',
+                  'Advanced concepts',
+                  'Technology-focused modules',
+                  'Practical learning progression',
+                ].map((item, i) => (
+                  <Box key={i} sx={{ display: 'flex', alignItems: 'center', gap: 1.4 }}>
+                    <Box
+                      sx={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        backgroundColor: '#bd9c18',
+                        color: '#FFFFFF',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Check size={13} strokeWidth={3} />
+                    </Box>
+                    <Typography
+                      variant="body1"
+                      sx={{
+                        fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                        fontWeight: 500,
+                        color: '#1E293B',
+                        fontSize: { xs: '0.92rem', sm: '0.98rem' },
+                      }}
+                    >
+                      {item}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+
+              {/* Primary CTA Button matching Hero Section */}
+              <Button
+                variant="contained"
+                href="#courses"
+                disableElevation
+                sx={{
+                  background: '#1a1a1a',
+                  backgroundColor: '#1a1a1a',
+                  color: '#FFFFFF',
+                  fontWeight: 600,
+                  fontSize: '0.95rem',
+                  textTransform: 'none',
+                  borderRadius: '8px',
+                  px: 3.5,
+                  py: 1.35,
+                  boxShadow: '0 6px 18px rgba(11, 36, 113, 0.22)',
+                  transition: 'all 0.2s ease',
+                  '&:hover': {
+                    background: '#2a2a2a',
+                    backgroundColor: '#2a2a2a',
+                    boxShadow: '0 8px 22px rgba(11, 36, 113, 0.32)',
+                    transform: 'translateY(-1px)',
+                  },
+                }}
+              >
+                Explore Our Programs
+              </Button>
+            </Grid>
+          </Grid>
+
+          {/* 4-Column Feature Experience Cards Grid (Preserved Content in Hero Theme) */}
+          <Grid container spacing={3} sx={{ mt: { xs: 6, md: 8 } }}>
             {[
               {
                 icon: BookOpen,
-                emoji: '📚',
                 title: 'Structured Curriculum',
                 lead: 'Learn step-by-step from fundamentals to advanced concepts.',
                 points: [
@@ -240,7 +276,6 @@ export default function ExperienceSection() {
               },
               {
                 icon: Laptop,
-                emoji: '💻',
                 title: 'Practical Sessions',
                 lead: 'Apply what you learn through coding exercises.',
                 points: [
@@ -252,7 +287,6 @@ export default function ExperienceSection() {
               },
               {
                 icon: Wrench,
-                emoji: '🛠',
                 title: 'Project Development',
                 lead: 'Build complete applications and portfolio projects.',
                 points: [
@@ -264,7 +298,6 @@ export default function ExperienceSection() {
               },
               {
                 icon: Users,
-                emoji: '🤝',
                 title: 'Mentorship',
                 lead: 'Get guidance when you are stuck or need direction.',
                 points: [
@@ -279,65 +312,85 @@ export default function ExperienceSection() {
               return (
                 <Grid key={idx} size={{ xs: 12, sm: 6, lg: 3 }}>
                   <Paper
-                    elevation={6}
+                    elevation={0}
                     sx={{
-                      p: 3.5,
-                      borderRadius: '20px',
-                      backgroundColor: '#242424',
-                      color: '#FFFFFF',
-                      border: '1px solid rgba(255, 255, 255, 0.12)',
-                      boxShadow: '0 12px 35px rgba(0, 0, 0, 0.4)',
+                      p: 3.2,
+                      borderRadius: '14px',
+                      backgroundColor: '#F8FAFC',
+                      color: '#0A0A0A',
+                      border: '1px solid #E2E8F0',
+                      boxShadow: '0 6px 20px rgba(15, 23, 42, 0.04)',
                       height: '100%',
                       display: 'flex',
                       flexDirection: 'column',
-                      transition: 'border-color 0.25s ease',
+                      transition: 'all 0.25s ease',
                       '&:hover': {
-                        borderColor: '#FFCC33',
+                        bordercolor: '#bd9c18',
+                        transform: 'translateY(-3px)',
+                        boxShadow: '0 14px 32px rgba(11, 36, 113, 0.1)',
                       },
                     }}
                   >
                     {/* Icon Header */}
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
-                      <Box
-                        sx={{
-                          width: 44,
-                          height: 44,
-                          borderRadius: '12px',
-                          backgroundColor: 'rgba(255, 204, 51, 0.15)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                        }}
-                      >
-                        <IconComp size={24} color="#FFCC33" />
-                      </Box>
-                      <Typography variant="h5" component="span">
-                        {col.emoji}
-                      </Typography>
+                    <Box
+                      sx={{
+                        width: 46,
+                        height: 46,
+                        borderRadius: '10px',
+                        backgroundColor: 'rgba(11, 36, 113, 0.08)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        mb: 2,
+                      }}
+                    >
+                      <IconComp size={22} color="#bd9c18" />
                     </Box>
 
                     {/* Card Title */}
                     <Typography
                       variant="h6"
                       sx={{
-                        fontWeight: 800,
-                        color: '#FFFFFF',
-                        fontSize: '1.2rem',
-                        mb: 2,
+                        fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                        fontWeight: 700,
+                        color: '#bd9c18',
+                        fontSize: '1.08rem',
+                        mb: 0.8,
                       }}
                     >
                       {col.title}
                     </Typography>
 
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        color: '#475569',
+                        fontSize: '0.86rem',
+                        lineHeight: 1.55,
+                        mb: 2,
+                      }}
+                    >
+                      {col.lead}
+                    </Typography>
+
                     {/* Detailed Content Points */}
-                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mt: 'auto', pt: 2, borderTop: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                    <Box
+                      sx={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: 1.1,
+                        mt: 'auto',
+                        pt: 2,
+                        borderTop: '1px solid #E2E8F0',
+                      }}
+                    >
                       {col.points.map((pt, pIdx) => (
                         <Box key={pIdx} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
                           <Box
                             component="span"
                             sx={{
-                              color: '#C084FC',
-                              fontWeight: 900,
+                              color: '#bd9c18',
+                              fontWeight: 800,
                               fontSize: '0.85rem',
                               lineHeight: 1.4,
                               flexShrink: 0,
@@ -348,8 +401,8 @@ export default function ExperienceSection() {
                           <Typography
                             variant="caption"
                             sx={{
-                              color: '#CBD5E1',
-                              fontWeight: 600,
+                              color: '#475569',
+                              fontWeight: 500,
                               fontSize: '0.82rem',
                               lineHeight: 1.45,
                             }}
@@ -369,136 +422,188 @@ export default function ExperienceSection() {
 
 
       {/* FREQUENTLY ASKED QUESTIONS SECTION */}
-      <Box id="faq" sx={{ py: { xs: 8, md: 12 }, backgroundColor: '#1A1A1A', color: '#FFFFFF', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
-        <Container maxWidth="lg" sx={{ px: { xs: 4, sm: 8, md: 10 } }}>
-          <Box sx={{ textAlign: 'center', mb: 6 }}>
+      <Box
+        id="faq"
+        component="section"
+        sx={{
+          py: { xs: 7, md: 10 },
+          backgroundColor: '#F2E4D3',
+          color: '#0A0A0A',
+        }}
+      >
+        <Container maxWidth="xl" sx={{ px: { xs: 3, sm: 5, md: 7, lg: 8 } }}>
+          {/* Centered Header Block matching Reference Image & About Us Theme */}
+          <Box sx={{ textAlign: 'center', maxWidth: 680, mx: 'auto', mb: { xs: 5, md: 6 } }}>
+            <Box
+              sx={{
+                display: 'inline-block',
+                backgroundColor: '#1a1a1a',
+                color: '#FFFFFF',
+                borderRadius: '999px',
+                px: 2.4,
+                py: 0.65,
+                mb: 2.2,
+                fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+              }}
+            >
+              QUICK ANSWERS
+            </Box>
+
             <Typography
               variant="h2"
               sx={{
-                fontWeight: 800,
-                fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.2rem' },
-                mb: 1.5,
-                color: '#FFFFFF',
                 fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                fontWeight: 700,
+                fontSize: { xs: '1.95rem', sm: '2.5rem', md: '2.9rem' },
+                lineHeight: 1.15,
+                letterSpacing: '-0.02em',
+                color: '#0A0A0A',
               }}
             >
               Frequently Asked{' '}
-              <Box component="span" sx={{ color: '#FFCC33' }}>
+              <Box component="span" sx={{ color: '#bd9c18' }}>
                 Questions
               </Box>
             </Typography>
 
             <Box
               sx={{
-                width: 70,
-                height: 4,
-                mx: 'auto',
-                mb: 3,
+                width: 48,
+                height: 3,
+                backgroundColor: '#1a1a1a',
                 borderRadius: 2,
-                background: 'linear-gradient(90deg, #FFCC33 0%, #E5B869 100%)',
-                boxShadow: '0 2px 8px rgba(255, 204, 51, 0.4)',
+                mx: 'auto',
+                my: 2,
               }}
             />
 
             <Typography
               variant="body1"
               sx={{
-                color: '#94A3B8',
-                fontSize: { xs: '1rem', md: '1.1rem' },
-                maxWidth: 680,
-                mx: 'auto',
-                lineHeight: 1.6,
+                fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                color: '#475569',
+                fontSize: { xs: '0.95rem', md: '1.02rem' },
+                fontWeight: 500,
+                lineHeight: 1.65,
               }}
             >
               Got questions before you take the next leap in your tech career? Here are answers to what learners ask us most.
             </Typography>
           </Box>
 
-          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+          {/* 5 Numbered Deep Navy Cards Row matching Reference Image */}
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: {
+                xs: '1fr',
+                sm: 'repeat(2, 1fr)',
+                md: 'repeat(3, 1fr)',
+                lg: 'repeat(5, 1fr)',
+              },
+              gap: 2.5,
+            }}
+          >
             {FAQS.map((faq, index) => (
-              <Accordion
+              <Paper
                 key={index}
-                disableGutters
                 elevation={0}
                 sx={{
-                  backgroundColor: '#161424',
-                  borderRadius: '12px !important',
-                  border: '1px solid rgba(181, 96, 248, 0.25)',
-                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.4)',
+                  height: '100%',
+                  borderRadius: '10px',
                   overflow: 'hidden',
-                  transition: 'all 0.25s ease',
-                  '&:before': { display: 'none' },
+                  backgroundColor: '#FFFFFF',
+                  border: '1px solid rgba(11, 36, 113, 0.14)',
+                  boxShadow: '0 14px 36px rgba(11, 36, 113, 0.16)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  transition: 'transform 0.25s ease, box-shadow 0.25s ease',
                   '&:hover': {
-                    borderColor: '#C084FC',
-                    boxShadow: '0 10px 30px rgba(181, 96, 248, 0.2)',
+                    transform: 'translateY(-4px)',
+                    boxShadow: '0 20px 44px rgba(11, 36, 113, 0.24)',
                   },
-                  '&.Mui-expanded': {
-                    borderColor: '#FFCC33',
-                    boxShadow: '0 10px 32px rgba(255, 204, 51, 0.15)',
+                  '&:hover .faq-question-header': {
+                    backgroundColor: '#2a2a2a',
                   },
                 }}
               >
-                <AccordionSummary
-                  expandIcon={<ChevronDown size={20} color="#FFCC33" />}
+                {/* Top Half: Question on Blue (#0B2471) Background */}
+                <Box
+                  className="faq-question-header"
                   sx={{
-                    px: { xs: 2.5, sm: 3.5 },
-                    py: 1,
-                    '& .MuiAccordionSummary-content': {
-                      my: 1.2,
-                    },
+                    backgroundColor: '#1a1a1a',
+                    color: '#FFFFFF',
+                    p: 2.8,
+                    minHeight: { lg: 185 },
+                    display: 'flex',
+                    flexDirection: 'column',
+                    transition: 'background-color 0.25s ease',
                   }}
                 >
-                  <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-                    <Box
-                      sx={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: '8px',
-                        backgroundColor: 'rgba(255, 204, 51, 0.12)',
-                        color: '#FFCC33',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontWeight: 800,
-                        fontSize: '0.85rem',
-                        flexShrink: 0,
-                      }}
-                    >
-                      Q{index + 1}
-                    </Box>
-                    <Typography
-                      variant="subtitle1"
-                      sx={{
-                        fontWeight: 700,
-                        color: '#FFFFFF',
-                        fontSize: { xs: '1rem', sm: '1.08rem' },
-                      }}
-                    >
-                      {faq.question}
-                    </Typography>
+                  {/* White Number Circle */}
+                  <Box
+                    sx={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: '50%',
+                      backgroundColor: '#FFFFFF',
+                      color: '#bd9c18',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      fontWeight: 700,
+                      fontSize: '0.92rem',
+                      mb: 2,
+                      flexShrink: 0,
+                    }}
+                  >
+                    0{index + 1}
                   </Box>
-                </AccordionSummary>
-                <AccordionDetails
+
+                  {/* Question Title */}
+                  <Typography
+                    variant="h6"
+                    sx={{
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      fontWeight: 700,
+                      color: '#FFFFFF',
+                      fontSize: '0.98rem',
+                      lineHeight: 1.38,
+                    }}
+                  >
+                    {faq.question}
+                  </Typography>
+                </Box>
+
+                {/* Bottom Half: Answer on White (#FFFFFF) Background */}
+                <Box
                   sx={{
-                    px: { xs: 2.5, sm: 3.5 },
-                    pt: 0.5,
-                    pb: 3,
-                    borderTop: '1px solid rgba(255, 255, 255, 0.06)',
+                    backgroundColor: '#FFFFFF',
+                    p: 2.8,
+                    flexGrow: 1,
+                    display: 'flex',
+                    alignItems: 'flex-start',
                   }}
                 >
                   <Typography
-                    variant="body1"
+                    variant="body2"
                     sx={{
-                      color: '#E2E8F0',
-                      lineHeight: 1.7,
-                      fontSize: { xs: '0.92rem', sm: '0.98rem' },
-                      pl: { sm: 6 },
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      color: '#475569',
+                      fontSize: '0.86rem',
+                      fontWeight: 500,
+                      lineHeight: 1.65,
                     }}
                   >
                     {faq.answer}
                   </Typography>
-                </AccordionDetails>
-              </Accordion>
+                </Box>
+              </Paper>
             ))}
           </Box>
         </Container>

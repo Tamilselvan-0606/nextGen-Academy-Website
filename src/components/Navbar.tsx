@@ -31,6 +31,7 @@ import {
   GraduationCap,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { usePathname } from 'next/navigation';
 import { useColorMode } from '@/theme/ThemeRegistry';
 import { COURSES } from '@/data/coursesData';
 
@@ -42,8 +43,10 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { toggleColorMode, mode } = useColorMode();
+  const pathname = usePathname();
+  const isReachUs = pathname?.replace(/\/+$/, '') === '/reach-us';
   const [scrolled, setScrolled] = useState(false);
-  const [activeHash, setActiveHash] = useState('/#who-we-are');
+  const [activeHash, setActiveHash] = useState(isReachUs ? '/reach-us' : '/#who-we-are');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,7 +66,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
       setScrolled(window.scrollY > 20);
 
       // Scroll Spy for sections
-      if (window.location.pathname === '/reach-us') {
+      if (isReachUs || window.location.pathname.replace(/\/+$/, '') === '/reach-us') {
         setActiveHash('/reach-us');
         return;
       }
@@ -91,7 +94,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isReachUs]);
 
   const filteredCourses = COURSES.filter((c) =>
     c.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -101,16 +104,12 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
   return (
     <>
       <AppBar
-        position="sticky"
-        elevation={scrolled ? 8 : 0}
+        position="fixed"
+        elevation={scrolled ? 2 : 0}
         sx={{
-          backgroundColor: scrolled
-            ? mode === 'dark'
-              ? 'rgba(4, 2, 23, 0.92)'
-              : 'rgba(255, 255, 255, 0.95)'
-            : 'rgba(4, 2, 23, 0.7)',
+          backgroundColor: '#1a1a1a',
           backdropFilter: 'blur(16px)',
-          borderBottom: `1px solid ${mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)'}`,
+          borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
           transition: 'all 0.3s ease',
           top: 0,
           zIndex: 1100,
@@ -130,7 +129,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
             >
               <Box
                 component="img"
-                src="/Images/image copy.png"
+                src="/Images/image copy 2.png"
                 alt="NextGen Academy"
                 sx={{
                   width: { xs: 170, sm: 220, md: 260 },
@@ -138,10 +137,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                   maxHeight: { xs: 68, md: 84 },
                   objectFit: 'contain',
                   display: 'block',
-                  filter:
-                    mode === 'dark'
-                      ? 'drop-shadow(0 0 16px rgba(168, 85, 247, 0.6)) contrast(1.15) brightness(1.2)'
-                      : 'contrast(1.05)',
+                  filter: 'none',
                   transition: 'transform 0.3s ease',
                   '&:hover': {
                     transform: 'scale(1.03)',
@@ -152,7 +148,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
 
             {/* Desktop Navigation Links with Framer Motion Sliding Transition */}
             {!isMobile && (
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: 'auto' }}>
                 {navLinks.map((link) => {
                   const isActive = activeHash === link.href;
                   return (
@@ -163,7 +159,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                         sx={{
                           position: 'relative',
                           zIndex: 2,
-                          color: isActive ? '#FFCC33' : '#E2E8F0',
+                          color: isActive ? '#FACC15' : '#FFFFFF',
                           fontSize: '0.925rem',
                           fontWeight: isActive ? 800 : 500,
                           px: 1.8,
@@ -174,7 +170,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                           alignItems: 'center',
                           gap: 0.8,
                           '&:hover': {
-                            color: '#FFCC33',
+                            color: '#FACC15',
                             backgroundColor: 'transparent',
                           },
                         }}
@@ -187,8 +183,8 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                               width: 6,
                               height: 6,
                               borderRadius: '50%',
-                              backgroundColor: '#FFCC33',
-                              boxShadow: '0 0 8px #FFCC33',
+                              backgroundColor: '#FACC15',
+                              boxShadow: 'none',
                             }}
                           />
                         )}
@@ -207,8 +203,8 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                             right: 0,
                             bottom: 0,
                             borderRadius: 8,
-                            backgroundColor: 'rgba(255, 204, 51, 0.12)',
-                            border: '1px solid rgba(255, 204, 51, 0.35)',
+                            backgroundColor: 'rgba(11, 36, 113, 0.08)',
+                            border: '1px solid rgba(11, 36, 113, 0.25)',
                             zIndex: 1,
                             pointerEvents: 'none',
                           }}
@@ -226,7 +222,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
               {isMobile && (
                 <IconButton
                   onClick={() => setDrawerOpen(true)}
-                  sx={{ color: theme.palette.text.primary }}
+                  sx={{ color: '#0B2471' }}
                 >
                   <MenuIcon size={26} />
                 </IconButton>

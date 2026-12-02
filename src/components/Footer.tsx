@@ -30,35 +30,13 @@ export default function Footer() {
       id="reach-us"
       component="footer"
       sx={{
-        backgroundColor: '#0D081D',
+        backgroundColor: '#1a1a1a',
         color: '#FFFFFF',
         position: 'relative',
         overflow: 'hidden',
-        borderTop: '1px solid rgba(181, 96, 248, 0.25)',
+        borderTop: '1px solid rgba(255, 204, 51, 0.25)',
         pt: { xs: 8, md: 10 },
         pb: 5,
-        '&::before': {
-          content: '""',
-          position: 'absolute',
-          top: 0,
-          left: '15%',
-          width: '500px',
-          height: '250px',
-          background: 'radial-gradient(ellipse, rgba(168, 85, 247, 0.12) 0%, rgba(0,0,0,0) 70%)',
-          pointerEvents: 'none',
-          filter: 'blur(50px)',
-        },
-        '&::after': {
-          content: '""',
-          position: 'absolute',
-          bottom: '10%',
-          right: '5%',
-          width: '400px',
-          height: '200px',
-          background: 'radial-gradient(ellipse, rgba(255, 204, 51, 0.08) 0%, rgba(0,0,0,0) 70%)',
-          pointerEvents: 'none',
-          filter: 'blur(50px)',
-        },
       }}
     >
       <Container maxWidth="xl" sx={{ px: { xs: 3, sm: 6, md: 10, lg: 12 }, position: 'relative', zIndex: 1 }}>
@@ -77,7 +55,7 @@ export default function Footer() {
             >
               <Box
                 component="img"
-                src="/Images/image copy.png"
+                src="/Images/image copy 2.png"
                 alt="NextGen Academy"
                 sx={{
                   width: { xs: 200, sm: 260, md: 300 },
@@ -85,7 +63,6 @@ export default function Footer() {
                   maxHeight: { xs: 85, md: 105 },
                   objectFit: 'contain',
                   display: 'block',
-                  filter: 'drop-shadow(0 0 18px rgba(168, 85, 247, 0.6)) contrast(1.15) brightness(1.2)',
                   transition: 'transform 0.3s ease',
                   '&:hover': {
                     transform: 'scale(1.03)',
@@ -128,7 +105,7 @@ export default function Footer() {
                     icon: InstagramIcon,
                     label: 'Instagram',
                     color: '#E4405F',
-                    href: 'https://instagram.com',
+                    href: 'https://www.instagram.com/nextgenacademy77?dmpr=MWlzb3hsNjVjMGU0cA%3D%3D',
                   },
                   {
                     icon: YouTubeIcon,
@@ -146,7 +123,7 @@ export default function Footer() {
                     icon: FacebookIcon,
                     label: 'Facebook',
                     color: '#1877F2',
-                    href: 'https://facebook.com',
+                    href: 'https://www.facebook.com/people/Nextgen-Academy/61596009791534/',
                   },
                 ].map(({ icon: Icon, label, color, href }) => (
                   <IconButton
@@ -272,12 +249,12 @@ export default function Footer() {
                       gap: 0.8,
                       transition: 'all 0.2s ease',
                       '&:hover': {
-                        color: '#C084FC',
+                        color: '#FFCC33',
                         transform: 'translateX(4px)',
                       },
                     }}
                   >
-                    <ArrowRight size={12} color="#C084FC" />
+                    <ArrowRight size={12} color="#FFCC33" />
                     {item.name}
                   </Typography>
                 </Box>
@@ -328,7 +305,7 @@ export default function Footer() {
               <Box component="li" sx={{ mb: 1.8 }}>
                 <Box
                   component="a"
-                  href="tel:+919080185828"
+                  href="tel:+918925495828"
                   sx={{
                     color: '#94A3B8',
                     textDecoration: 'none',
@@ -345,7 +322,7 @@ export default function Footer() {
                 >
                   <Phone size={15} color="#FFCC33" style={{ flexShrink: 0 }} />
                   <Typography variant="body2" sx={{ color: 'inherit', fontSize: '0.88rem', fontWeight: 600 }}>
-                    +91 9080185828 &nbsp;|&nbsp; +91 9449117729
+                    +91 8925495828
                   </Typography>
                 </Box>
               </Box>
@@ -354,7 +331,7 @@ export default function Footer() {
               <Box component="li" sx={{ mb: 2 }}>
                 <Box
                   component="a"
-                  href="mailto:admissions@nextgenacademy.edu.in"
+                  href="mailto:reachus@thenxtgenacademy.in"
                   sx={{
                     color: '#94A3B8',
                     textDecoration: 'none',
@@ -371,26 +348,9 @@ export default function Footer() {
                 >
                   <Mail size={15} color="#FFCC33" style={{ flexShrink: 0 }} />
                   <Typography variant="body2" sx={{ color: 'inherit', fontSize: '0.88rem' }}>
-                    admissions@nextgenacademy.edu.in
+                    reachus@thenxtgenacademy.in
                   </Typography>
                 </Box>
-              </Box>
-
-              {/* Certification Badge */}
-              <Box component="li" sx={{ mt: 2.2 }}>
-                <Chip
-                  icon={<ShieldCheck size={14} color="#C084FC" />}
-                  label="ISO 9001:2025 Certified Institute"
-                  size="small"
-                  sx={{
-                    backgroundColor: 'rgba(181, 96, 248, 0.12)',
-                    color: '#C084FC',
-                    fontWeight: 700,
-                    fontSize: '0.75rem',
-                    border: '1px solid rgba(181, 96, 248, 0.25)',
-                    '& .MuiChip-icon': { ml: 1 },
-                  }}
-                />
               </Box>
             </Box>
           </Grid>

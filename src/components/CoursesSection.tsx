@@ -1,17 +1,17 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   Box,
   Container,
   Typography,
-  Grid,
   Button,
+  IconButton,
+  Dialog,
+  DialogContent,
   Chip,
-  Paper,
   Divider,
 } from '@mui/material';
-import { motion, AnimatePresence } from 'framer-motion';
 import {
   Clock,
   ArrowRight,
@@ -26,8 +26,7 @@ import {
   FileCheck,
   Briefcase,
   CheckCircle2,
-  ChevronRight,
-  MonitorCheck,
+  X,
 } from 'lucide-react';
 
 export interface CourseProgram {
@@ -36,7 +35,9 @@ export interface CourseProgram {
   subtitle: string;
   domain: string;
   duration: string;
+  shortDuration: string;
   mode: string;
+  image: string;
   icon: React.ElementType;
   overview: string;
   highlights: string[];
@@ -51,7 +52,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Financial accounting, GST filing, TDS compliance & computerized auditing.',
     domain: 'Accounting & Finance',
     duration: '2.5 Months (10 Weeks)',
+    shortDuration: '2.5 Months',
     mode: 'Classroom & Online Live',
+    image: '/Images/courses/tally.jpg',
     icon: FileCheck,
     overview:
       'Master industry-standard corporate accounting with Tally Prime 4.0. Designed for commerce graduates, aspiring accountants, and entrepreneurs to manage real company ledgers, taxation, payroll, and auditing compliance.',
@@ -70,7 +73,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Modern high-performance web apps with React 19, Next.js & TypeScript.',
     domain: 'Frontend Engineering',
     duration: '4 Months (16 Weeks)',
+    shortDuration: '4 Months',
     mode: '100% Live Interactive',
+    image: '/Images/courses/frontend.jpg',
     icon: Code2,
     overview:
       'Master frontend software development from core web mechanics and responsive design to building production-ready, lightning-fast web applications using React 19, Next.js 15, and TypeScript.',
@@ -89,7 +94,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Scalable microservices, REST & GraphQL APIs, database architecture.',
     domain: 'Backend & Systems',
     duration: '4 Months (16 Weeks)',
+    shortDuration: '4 Months',
     mode: '100% Live Interactive',
+    image: '/Images/courses/backend.jpg',
     icon: Layers,
     overview:
       'Learn how to architect high-throughput backend services that power modern web and mobile apps. Focus on API design, secure authentication, relational and NoSQL database modeling, caching, and cloud deployments.',
@@ -108,7 +115,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'End-to-end engineering from responsive frontend to cloud databases & DevOps.',
     domain: 'Full Stack Engineering',
     duration: '6 Months (24 Weeks)',
+    shortDuration: '6 Months',
     mode: 'Classroom & Online Live',
+    image: '/Images/courses/fullstack-v2.jpg',
     icon: Briefcase,
     overview:
       'Our flagship software engineering program designed to transform learners into production-ready engineers. Covers every layer of modern software development from frontend to backend, cloud hosting, and automated testing.',
@@ -127,7 +136,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Generative AI, RAG pipelines, LangChain, autonomous multi-agents & fine-tuning.',
     domain: 'Artificial Intelligence',
     duration: '4.5 Months (18 Weeks)',
+    shortDuration: '4.5 Months',
     mode: '100% Live Interactive',
+    image: '/Images/courses/ai-v2.jpg',
     icon: Cpu,
     overview:
       'Master the future of technology. Dive deep into Python for AI, prompt engineering, vector embeddings, LangChain, autonomous multi-agent systems, and deploying custom LLM microservices to GPU clouds.',
@@ -146,7 +157,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Academic capstone projects with IEEE papers, source code & viva coaching.',
     domain: 'Academic Capstones',
     duration: '1 to 2 Months Flexible',
+    shortDuration: '1 - 2 Months',
     mode: '1-on-1 Mentorship',
+    image: '/Images/courses/projects.jpg',
     icon: GraduationCap,
     overview:
       'Get hands-on mentorship from senior software engineers to build standout final year academic capstone projects. We guide students through system design, documentation, synopsis approval, implementation, and viva presentation.',
@@ -165,7 +178,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Work on live client repositories, Agile sprint cycles & get verified experience.',
     domain: 'Industry Experience',
     duration: '3 to 6 Months',
+    shortDuration: '3 - 6 Months',
     mode: 'Hybrid & Campus',
+    image: '/Images/courses/internship.jpg',
     icon: Sparkles,
     overview:
       'Bridge the gap between theoretical learning and corporate software engineering. Interns work alongside senior developers on real projects, participate in Agile sprints, write production pull requests, and gain verifiable experience.',
@@ -184,7 +199,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'Executive communication, public speaking, negotiation & corporate etiquette.',
     domain: 'Professional Growth',
     duration: '1 Month (4 Weeks)',
+    shortDuration: '1 Month',
     mode: 'Interactive Workshops',
+    image: '/Images/courses/softskills.jpg',
     icon: Users2,
     overview:
       'Technical excellence is only half the battle. Our corporate soft skills training instills confident communication, business email etiquette, cross-cultural collaboration, and emotional intelligence required to thrive in tech workplaces.',
@@ -203,7 +220,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: '1-on-1 roadmap planning, domain selection, skill gap audit & transition roadmaps.',
     domain: 'Strategic Advisory',
     duration: 'Continuous Mentorship',
+    shortDuration: 'Continuous',
     mode: '1-on-1 Personalized',
+    image: '/Images/courses/guidance-v3.jpg',
     icon: Compass,
     overview:
       'Confused about whether to choose Full Stack, Cloud, Data, or AI? Our seasoned industry mentors sit down with you 1-on-1 to analyze your background, evaluate current market hiring trends, and build an actionable career trajectory.',
@@ -222,7 +241,9 @@ export const COURSE_PROGRAMS: CourseProgram[] = [
     subtitle: 'ATS resume revamp, LinkedIn branding, GitHub review & mock interview rounds.',
     domain: '100% Job Ready',
     duration: 'Till You Get Placed',
+    shortDuration: 'Till Placed',
     mode: 'Dedicated Placement Cell',
+    image: '/Images/courses/placement-v3.jpg',
     icon: Award,
     overview:
       'We do not stop until you land your dream tech job. Our dedicated Placement Support team connects graduates directly with 250+ hiring partner tech startups and MNCs while polishing every element of your interview readiness.',
@@ -241,359 +262,560 @@ interface CoursesSectionProps {
   onOpenEnrollModal: (courseId?: string) => void;
 }
 
+const TOTAL_DOTS = 3;
+
+function scrollTrackToSlide(el: HTMLDivElement | null, dotIndex: number) {
+  if (!el) return;
+  const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+  el.scrollTo({
+    left: (maxScroll * dotIndex) / (TOTAL_DOTS - 1),
+    behavior: 'smooth',
+  });
+}
+
 export default function CoursesSection({ onOpenEnrollModal }: CoursesSectionProps) {
-  const [selectedId, setSelectedId] = useState<string>('tally');
-  const activeProgram =
-    COURSE_PROGRAMS.find((p) => p.id === selectedId) || COURSE_PROGRAMS[0];
-  const ActiveIcon = activeProgram.icon;
+  const [detailProgram, setDetailProgram] = useState<CourseProgram | null>(null);
+  const [activeDot, setActiveDot] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const activeDotRef = useRef(0);
+  const isModalOpen = Boolean(detailProgram);
+
+  const scrollToDot = useCallback((dotIndex: number) => {
+    scrollTrackToSlide(trackRef.current, dotIndex);
+    activeDotRef.current = dotIndex;
+    setActiveDot(dotIndex);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused || isModalOpen) return;
+    const timer = setInterval(() => {
+      const next = (activeDotRef.current + 1) % TOTAL_DOTS;
+      scrollTrackToSlide(trackRef.current, next);
+      activeDotRef.current = next;
+      setActiveDot(next);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused, isModalOpen]);
+
+  const handleTrackScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+    const ratio = el.scrollLeft / maxScroll;
+    const nextDot = ratio < 0.25 ? 0 : ratio < 0.75 ? 1 : 2;
+    activeDotRef.current = nextDot;
+    setActiveDot(nextDot);
+  };
 
   return (
-    <Box
-      id="courses"
-      sx={{
-        py: { xs: 8, md: 12 },
-        background: 'linear-gradient(135deg, #120A2B 0%, #1A1736 50%, #0D061F 100%)',
-        color: '#FFFFFF',
-        position: 'relative',
-      }}
-    >
-      <Container maxWidth="xl" sx={{ px: { xs: 2.5, sm: 5, md: 8, lg: 10 } }}>
-        {/* Section Header */}
-        <Box sx={{ textAlign: 'center', maxWidth: 860, mx: 'auto', mb: { xs: 5, md: 7 } }}>
-          <Typography
-            variant="h2"
-            sx={{
-              fontWeight: 800,
-              fontSize: { xs: '2rem', sm: '2.8rem', md: '3.2rem' },
-              mb: 1.5,
-              color: '#FFFFFF',
-              letterSpacing: '-0.02em',
-            }}
-          >
-            Explore Our Programs &{' '}
-            <Box component="span" sx={{ color: '#FFCC33' }}>
-              Career Services
-            </Box>
-          </Typography>
-
-          {/* Gold Underline Accent Bar */}
+    <>
+      <Box
+        id="courses"
+        component="section"
+        sx={{
+          py: { xs: 8, md: 11 },
+          backgroundColor: '#FFFFFF',
+          backgroundImage: 'radial-gradient(circle at 12% 18%, rgba(11, 36, 113, 0.03) 0%, transparent 45%)',
+          position: 'relative',
+          overflow: 'hidden',
+        }}
+      >
+        <Container maxWidth="xl" sx={{ px: { xs: 3, sm: 6, md: 10, lg: 12 } }}>
+          {/* Section Header */}
           <Box
             sx={{
-              width: 70,
-              height: 4,
-              mx: 'auto',
-              mb: 3,
-              borderRadius: 2,
-              background: 'linear-gradient(90deg, #FFCC33 0%, #E5B869 100%)',
-              boxShadow: '0 2px 8px rgba(255, 204, 51, 0.4)',
-            }}
-          />
-
-          <Typography
-            variant="body1"
-            sx={{
-              color: '#E2E8F0',
-              fontSize: { xs: '0.95rem', md: '1.05rem' },
-              fontWeight: 400,
-              lineHeight: 1.7,
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: { xs: 'flex-start', md: 'flex-end' },
+              flexDirection: { xs: 'column', md: 'row' },
+              gap: 3,
+              mb: { xs: 4.5, md: 6 },
             }}
           >
-            Select a program from the menu to inspect its curriculum highlights, skills gained, and career roadmap.
-          </Typography>
-        </Box>
+            <Box sx={{ maxWidth: 680 }}>
+              {/* Eyebrow Label matching Hero Section */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2, mb: 1.5 }}>
+                <Box
+                  sx={{
+                    width: 18,
+                    height: 3,
+                    borderRadius: 2,
+                    backgroundColor: '#F59E0B',
+                    flexShrink: 0,
+                  }}
+                />
+                <Typography
+                  variant="overline"
+                  sx={{
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    letterSpacing: '0.12em',
+                    color: '#475569',
+                    lineHeight: 1,
+                  }}
+                >
+                  OUR PROGRAMS
+                </Typography>
+              </Box>
 
-        {/* Split Showcase Layout */}
-        <Grid container spacing={3.5} sx={{ alignItems: 'stretch' }}>
-          {/* Left Column: Interactive Program Navigation List */}
-          <Grid size={{ xs: 12, lg: 5 }}>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 1.2,
-              }}
-            >
-              {COURSE_PROGRAMS.map((program, index) => {
-                const isSelected = program.id === selectedId;
-                const ItemIcon = program.icon;
+              {/* Heading matching Hero font & colors */}
+              <Typography
+                variant="h2"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: { xs: '1.95rem', sm: '2.5rem', md: '2.9rem' },
+                  lineHeight: 1.15,
+                  letterSpacing: '-0.02em',
+                  color: '#0A0A0A',
+                  mb: 1.5,
+                  fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                }}
+              >
+                Explore Our Programs &{' '}
+                <Box component="span" sx={{ color: '#bd9c18' }}>
+                  Career Services.
+                </Box>
+              </Typography>
 
-                return (
+              <Typography
+                variant="body1"
+                sx={{
+                  color: '#475569',
+                  fontSize: { xs: '0.95rem', md: '1.02rem' },
+                  fontWeight: 500,
+                  lineHeight: 1.65,
+                }}
+              >
+                Click any program card to inspect its curriculum highlights, tools, and career roadmap.
+              </Typography>
+            </Box>
+          </Box>
+
+          {/* Horizontal Card Track */}
+          <Box
+            ref={trackRef}
+            onScroll={handleTrackScroll}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            sx={{
+              display: 'flex',
+              gap: 3,
+              overflowX: 'auto',
+              pb: 2,
+              pt: 1,
+              px: 0.5,
+              scrollSnapType: 'x mandatory',
+              scrollBehavior: 'smooth',
+              scrollbarWidth: 'none',
+              msOverflowStyle: 'none',
+              '&::-webkit-scrollbar': {
+                display: 'none',
+              },
+            }}
+          >
+            {COURSE_PROGRAMS.map((program) => {
+              const ItemIcon = program.icon;
+
+              return (
+                <Box
+                  key={program.id}
+                  sx={{
+                    position: 'relative',
+                    overflow: 'hidden',
+                    flex: '0 0 auto',
+                    width: { xs: 280, sm: 300, md: 315 },
+                    minHeight: { xs: 400, sm: 420, md: 440 },
+                    scrollSnapAlign: 'start',
+                    borderRadius: '12px',
+                    p: 2,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    boxShadow: '0 8px 24px rgba(15, 23, 42, 0.06)',
+                    transition: 'transform 0.3s ease, border-color 0.35s ease, box-shadow 0.35s ease',
+                    '&::before': {
+                      content: '""',
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: '0%',
+                      backgroundColor: '#1a1a1a',
+                      transition: 'height 0.42s cubic-bezier(0.22, 1, 0.36, 1)',
+                      zIndex: 0,
+                    },
+                    '&:hover': {
+                      transform: 'translateY(-4px)',
+                      bordercolor: '#bd9c18',
+                      boxShadow: '0 18px 36px rgba(11, 36, 113, 0.24)',
+                    },
+                    '&:hover::before': {
+                      height: '100%',
+                    },
+                    '&:hover .course-card-icon': {
+                      color: '#FFFFFF',
+                      backgroundColor: 'rgba(255, 255, 255, 0.14)',
+                    },
+                    '&:hover .course-card-title': {
+                      color: '#FFFFFF',
+                    },
+                    '&:hover .course-card-cta': {
+                      color: '#FFFFFF',
+                    },
+                  }}
+                >
+                  {/* Top Header Row: Line Icon + Program Title */}
                   <Box
-                    key={program.id}
-                    onClick={() => setSelectedId(program.id)}
                     sx={{
-                      p: 2,
-                      borderRadius: '12px',
-                      cursor: 'pointer',
+                      position: 'relative',
+                      zIndex: 1,
                       display: 'flex',
                       alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 2,
-                      backgroundColor: isSelected
-                        ? 'rgba(26, 16, 56, 0.95)'
-                        : 'rgba(26, 26, 26, 0.6)',
-                      border: isSelected
-                        ? '1.5px solid #FFCC33'
-                        : '1px solid rgba(255, 255, 255, 0.08)',
-                      boxShadow: isSelected
-                        ? '0 8px 24px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 204, 51, 0.18)'
-                        : 'none',
-                      transition: 'all 0.22s ease',
-                      '&:hover': {
-                        backgroundColor: isSelected
-                          ? 'rgba(26, 16, 56, 0.95)'
-                          : 'rgba(32, 28, 48, 0.75)',
-                        borderColor: isSelected ? '#FFCC33' : 'rgba(255, 204, 51, 0.4)',
-                      },
+                      gap: 1.5,
+                      mb: 2,
+                      minHeight: 44,
                     }}
                   >
-                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          color: isSelected ? '#FFCC33' : '#94A3B8',
-                          fontWeight: 800,
-                          fontSize: '0.82rem',
-                          minWidth: '24px',
-                        }}
-                      >
-                        0{index + 1}
-                      </Typography>
-                      <Typography
-                        variant="subtitle1"
-                        sx={{
-                          fontWeight: 700,
-                          fontSize: '0.98rem',
-                          color: isSelected ? '#FFCC33' : '#FFFFFF',
-                          lineHeight: 1.3,
-                          transition: 'color 0.2s ease',
-                        }}
-                      >
-                        {program.title}
-                      </Typography>
+                    <Box
+                      className="course-card-icon"
+                      sx={{
+                        width: 42,
+                        height: 42,
+                        borderRadius: '8px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        color: '#bd9c18',
+                        backgroundColor: 'rgba(11, 36, 113, 0.06)',
+                        transition: 'color 0.3s ease, background-color 0.3s ease',
+                      }}
+                    >
+                      <ItemIcon size={25} strokeWidth={1.6} />
                     </Box>
 
-                    <ChevronRight
-                      size={18}
-                      color={isSelected ? '#FFCC33' : 'rgba(255, 255, 255, 0.3)'}
-                      style={{
-                        transform: isSelected ? 'translateX(2px)' : 'none',
-                        transition: 'transform 0.2s ease, color 0.2s ease',
-                        flexShrink: 0,
+                    <Typography
+                      variant="h6"
+                      className="course-card-title"
+                      sx={{
+                        fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                        fontWeight: 700,
+                        fontSize: '0.95rem',
+                        lineHeight: 1.3,
+                        color: '#0A0A0A',
+                        transition: 'color 0.3s ease',
+                      }}
+                    >
+                      {program.title}
+                    </Typography>
+                  </Box>
+
+                  {/* Image Container with Overlapping Duration Pill */}
+                  <Box sx={{ position: 'relative', zIndex: 1, flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        top: -12,
+                        left: 10,
+                        zIndex: 2,
+                        backgroundColor: '#FFFFFF',
+                        color: '#0A0A0A',
+                        px: 1.6,
+                        py: 0.45,
+                        borderRadius: '6px',
+                        fontSize: '0.75rem',
+                        fontWeight: 600,
+                        fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                        boxShadow: '0 3px 10px rgba(15, 23, 42, 0.12)',
+                        border: '1px solid #E2E8F0',
+                      }}
+                    >
+                      {program.shortDuration}
+                    </Box>
+
+                    <Box
+                      component="img"
+                      src={program.image}
+                      alt={program.title}
+                      sx={{
+                        width: '100%',
+                        flexGrow: 1,
+                        height: { xs: 255, sm: 275, md: 295 },
+                        objectFit: 'cover',
+                        borderRadius: '8px',
+                        display: 'block',
                       }}
                     />
                   </Box>
-                );
-              })}
-            </Box>
-          </Grid>
 
-          {/* Right Column: Dynamic Rich Details Showcase Panel */}
-          <Grid size={{ xs: 12, lg: 7 }}>
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeProgram.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25 }}
-                style={{ height: '100%' }}
-              >
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: { xs: 3, sm: 4.5 },
-                    borderRadius: '16px',
-                    backgroundColor: '#161424',
-                    border: '1.5px solid rgba(255, 204, 51, 0.35)',
-                    boxShadow: '0 16px 45px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 204, 51, 0.1)',
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  }}
-                >
-                  <Box>
-                    {/* Header Row */}
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        justifyContent: 'space-between',
-                        alignItems: 'flex-start',
-                        flexWrap: 'wrap',
-                        gap: 2,
-                        mb: 2.5,
-                      }}
-                    >
-                      <Box>
-                        <Typography
-                          variant="h4"
-                          sx={{
-                            fontWeight: 800,
-                            color: '#FFFFFF',
-                            fontSize: { xs: '1.4rem', sm: '1.75rem' },
-                            lineHeight: 1.25,
-                          }}
-                        >
-                          {activeProgram.title}
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    {/* Meta Info (Duration & Mode) */}
-                    <Box
-                      sx={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 3,
-                        flexWrap: 'wrap',
-                        mb: 2.5,
-                      }}
-                    >
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                        <Clock size={16} color="#FFCC33" />
-                        <Typography variant="body2" sx={{ color: '#E2E8F0', fontWeight: 600, fontSize: '0.88rem' }}>
-                          Duration: <strong style={{ color: '#FFFFFF' }}>{activeProgram.duration}</strong>
-                        </Typography>
-                      </Box>
-                      <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                        <MonitorCheck size={16} color="#FFCC33" />
-                        <Typography variant="body2" sx={{ color: '#E2E8F0', fontWeight: 600, fontSize: '0.88rem' }}>
-                          Delivery: <strong style={{ color: '#FFFFFF' }}>{activeProgram.mode}</strong>
-                        </Typography>
-                      </Box>
-                    </Box>
-
-                    {/* Overview Paragraph */}
-                    <Typography
-                      variant="body1"
-                      sx={{
-                        color: '#E2E8F0',
-                        lineHeight: 1.7,
-                        fontSize: '0.96rem',
-                        mb: 3,
-                      }}
-                    >
-                      {activeProgram.overview}
-                    </Typography>
-
-
-
-                    {/* Core Skills & Tools */}
-                    <Typography
-                      variant="subtitle2"
-                      sx={{
-                        color: '#FFCC33',
-                        fontWeight: 800,
-                        letterSpacing: '0.06em',
-                        textTransform: 'uppercase',
-                        fontSize: '0.8rem',
-                        mb: 1.5,
-                      }}
-                    >
-                      Core Skills & Tools
-                    </Typography>
-                    <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2, mb: 3.5 }}>
-                      {activeProgram.techStack.map((tech, idx) => (
-                        <Box key={idx} sx={{ display: 'flex', alignItems: 'center', gap: 1.4 }}>
-                          <Box
-                            sx={{
-                              width: 6,
-                              height: 6,
-                              borderRadius: '50%',
-                              backgroundColor: '#FFCC33',
-                              flexShrink: 0,
-                            }}
-                          />
-                          <Typography
-                            variant="body2"
-                            sx={{
-                              color: '#F1F5F9',
-                              fontWeight: 600,
-                              fontSize: '0.92rem',
-                              lineHeight: 1.4,
-                            }}
-                          >
-                            {tech}
-                          </Typography>
-                        </Box>
-                      ))}
-                    </Box>
-
-                    {/* Career Roles */}
-                    <Typography
-                      variant="subtitle2"
-                      sx={{
-                        color: '#FFCC33',
-                        fontWeight: 800,
-                        letterSpacing: '0.06em',
-                        textTransform: 'uppercase',
-                        fontSize: '0.8rem',
-                        mb: 0.8,
-                      }}
-                    >
-                      Target Job Roles
-                    </Typography>
-                    <Typography variant="body2" sx={{ color: '#CBD5E1', fontWeight: 500, fontSize: '0.9rem' }}>
-                      {activeProgram.careerRoles.join(' • ')}
-                    </Typography>
-                  </Box>
-
-                  {/* Bottom Action Footer */}
+                  {/* Plain Text Know More Link */}
                   <Box
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setDetailProgram(program)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setDetailProgram(program);
+                      }
+                    }}
+                    className="course-card-cta"
                     sx={{
-                      pt: 3.5,
-                      mt: 3.5,
-                      borderTop: '1px solid rgba(255, 255, 255, 0.1)',
-                      display: 'flex',
-                      justifyContent: 'space-between',
+                      position: 'relative',
+                      zIndex: 1,
+                      mt: 2.2,
+                      mb: 0.4,
+                      display: 'inline-flex',
                       alignItems: 'center',
-                      flexWrap: 'wrap',
-                      gap: 2,
+                      justifyContent: 'center',
+                      gap: 0.8,
+                      alignSelf: 'center',
+                      cursor: 'pointer',
+                      color: '#bd9c18',
+                      fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                      fontSize: '0.82rem',
+                      fontWeight: 600,
+                      transition: 'color 0.3s ease',
+                      '& .course-card-arrow': {
+                        transition: 'transform 0.25s ease',
+                      },
+                      '&:hover .course-card-arrow': {
+                        transform: 'translateX(4px)',
+                      },
                     }}
                   >
-                    <Box>
-                      <Typography variant="caption" sx={{ color: '#94A3B8', display: 'block', fontWeight: 600 }}>
-                        Ready to start your journey?
-                      </Typography>
-                      <Typography variant="body2" sx={{ color: '#FFFFFF', fontWeight: 700 }}>
-                        Next cohort admissions currently open
-                      </Typography>
-                    </Box>
-
-                    {/* Enroll Now button with matching 2nd image reference */}
-                    <Button
-                      variant="contained"
-                      endIcon={<ArrowRight size={17} color="#FFCC33" />}
-                      onClick={() => onOpenEnrollModal(activeProgram.id)}
-                      sx={{
-                        background: 'linear-gradient(135deg, #1A1038 0%, #120A2B 100%)',
-                        color: '#FFCC33',
-                        border: '1.5px solid #FFCC33',
-                        borderRadius: '8px',
-                        fontWeight: 700,
-                        fontSize: '0.95rem',
-                        px: 3.5,
-                        py: 1.1,
-                        textTransform: 'none',
-                        boxShadow: '0 4px 14px rgba(10, 5, 25, 0.4)',
-                        transition: 'all 0.25s ease',
-                        '&:hover': {
-                          background: 'linear-gradient(135deg, #24144E 0%, #180D38 100%)',
-                          borderColor: '#FFE066',
-                          boxShadow: '0 6px 18px rgba(0, 0, 0, 0.5), 0 0 12px rgba(255, 204, 51, 0.25)',
-                        },
-                      }}
-                    >
-                      Enroll Now
-                    </Button>
+                    <span>Know More</span>
+                    <ArrowRight size={14} className="course-card-arrow" />
                   </Box>
-                </Paper>
-              </motion.div>
-            </AnimatePresence>
-          </Grid>
-        </Grid>
-      </Container>
-    </Box>
+                </Box>
+              );
+            })}
+          </Box>
+
+          {/* 3 Centered Pagination Dots */}
+          <Box
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            sx={{
+              display: 'flex',
+              justifyContent: 'center',
+              alignItems: 'center',
+              gap: 1.2,
+              mt: 3,
+            }}
+          >
+            {[0, 1, 2].map((dotIdx) => {
+              const isActive = activeDot === dotIdx;
+              return (
+                <Box
+                  key={dotIdx}
+                  component="button"
+                  type="button"
+                  aria-label={`Go to slide ${dotIdx + 1}`}
+                  onClick={() => scrollToDot(dotIdx)}
+                  sx={{
+                    width: isActive ? 28 : 10,
+                    height: 10,
+                    p: 0,
+                    border: 'none',
+                    borderRadius: '999px',
+                    cursor: 'pointer',
+                    backgroundColor: isActive ? '#bd9c18' : '#CBD5E1',
+                    transition: 'all 0.3s ease',
+                    '&:hover': {
+                      backgroundColor: isActive ? '#bd9c18' : '#94A3B8',
+                    },
+                  }}
+                />
+              );
+            })}
+          </Box>
+        </Container>
+      </Box>
+
+      {/* Program Details & Enrollment Dialog */}
+      <Dialog
+        open={Boolean(detailProgram)}
+        onClose={() => setDetailProgram(null)}
+        maxWidth="md"
+        fullWidth
+        slotProps={{
+          paper: {
+            sx: {
+              borderRadius: '16px',
+              backgroundColor: '#FFFFFF',
+              color: '#0A0A0A',
+              border: '1px solid #E2E8F0',
+              boxShadow: '0 24px 60px rgba(15, 23, 42, 0.2)',
+              overflow: 'hidden',
+            },
+          },
+        }}
+      >
+        {detailProgram && (
+          <>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                px: { xs: 3, sm: 4 },
+                py: 2.5,
+                backgroundColor: '#1a1a1a',
+                color: '#FFFFFF',
+              }}
+            >
+              <Box>
+                <Typography
+                  variant="overline"
+                  sx={{
+                    color: '#bd9c18',
+                    fontWeight: 700,
+                    letterSpacing: '0.1em',
+                    fontSize: '0.72rem',
+                    display: 'block',
+                  }}
+                >
+                  {detailProgram.domain}
+                </Typography>
+                <Typography
+                  variant="h5"
+                  sx={{
+                    fontWeight: 700,
+                    fontFamily: "'Inter', 'Inter Fallback', sans-serif",
+                    color: '#FFFFFF',
+                  }}
+                >
+                  {detailProgram.title}
+                </Typography>
+              </Box>
+              <IconButton onClick={() => setDetailProgram(null)} sx={{ color: '#FFFFFF' }}>
+                <X size={22} />
+              </IconButton>
+            </Box>
+
+            <DialogContent sx={{ p: { xs: 3, sm: 4 } }}>
+              {/* Meta Info */}
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 3, flexWrap: 'wrap', mb: 2.5 }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+                  <Clock size={16} color="#bd9c18" />
+                  <Typography variant="body2" sx={{ color: '#475569', fontWeight: 500 }}>
+                    Duration: <strong style={{ color: '#0A0A0A' }}>{detailProgram.duration}</strong>
+                  </Typography>
+                </Box>
+              </Box>
+
+              <Typography variant="body1" sx={{ color: '#475569', lineHeight: 1.7, mb: 3 }}>
+                {detailProgram.overview}
+              </Typography>
+
+              {/* Key Highlights */}
+              <Typography
+                variant="subtitle2"
+                sx={{
+                  color: '#bd9c18',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  fontSize: '0.78rem',
+                  mb: 1.2,
+                }}
+              >
+                Curriculum Highlights
+              </Typography>
+              <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mb: 3 }}>
+                {detailProgram.highlights.map((item, idx) => (
+                  <Box key={idx} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.2 }}>
+                    <CheckCircle2 size={17} color="#bd9c18" style={{ marginTop: 2, flexShrink: 0 }} />
+                    <Typography variant="body2" sx={{ color: '#1E293B', fontWeight: 500, lineHeight: 1.55 }}>
+                      {item}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+
+              {/* Core Skills & Tools */}
+              <Typography
+                variant="subtitle2"
+                sx={{
+                  color: '#bd9c18',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  fontSize: '0.78rem',
+                  mb: 1.2,
+                }}
+              >
+                Core Skills & Tools
+              </Typography>
+              <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mb: 3 }}>
+                {detailProgram.techStack.map((tech) => (
+                  <Chip
+                    key={tech}
+                    label={tech}
+                    size="small"
+                    sx={{
+                      backgroundColor: '#F1F5F9',
+                      color: '#bd9c18',
+                      fontWeight: 600,
+                      border: '1px solid #CBD5E1',
+                    }}
+                  />
+                ))}
+              </Box>
+
+              <Typography variant="body2" sx={{ color: '#475569', mb: 3 }}>
+                <strong style={{ color: '#0A0A0A' }}>Target Job Roles:</strong>{' '}
+                {detailProgram.careerRoles.join(' • ')}
+              </Typography>
+
+              <Divider sx={{ mb: 3 }} />
+
+              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 2 }}>
+                <Box>
+                  <Typography variant="caption" sx={{ color: '#475569', display: 'block', fontWeight: 600 }}>
+                    Ready to start your journey?
+                  </Typography>
+                  <Typography variant="body2" sx={{ color: '#0A0A0A', fontWeight: 700 }}>
+                    Admissions currently open at NextGen Academy
+                  </Typography>
+                </Box>
+
+                <Button
+                  variant="contained"
+                  disableElevation
+                  endIcon={<ArrowRight size={17} />}
+                  onClick={() => {
+                    const id = detailProgram.id;
+                    setDetailProgram(null);
+                    onOpenEnrollModal(id);
+                  }}
+                  sx={{
+                    background: '#1a1a1a',
+                    backgroundColor: '#1a1a1a',
+                    color: '#FFFFFF',
+                    borderRadius: '8px',
+                    fontWeight: 600,
+                    fontSize: '0.95rem',
+                    px: 3.5,
+                    py: 1.2,
+                    textTransform: 'none',
+                    '&:hover': {
+                      background: '#2a2a2a',
+                      backgroundColor: '#2a2a2a',
+                    },
+                  }}
+                >
+                  Enroll Now
+                </Button>
+              </Box>
+            </DialogContent>
+          </>
+        )}
+      </Dialog>
+    </>
   );
 }
