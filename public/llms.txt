@@ -1,0 +1,35 @@
+# NextGen Academy
+
+> Training and skill development academy in Rasipuram, Tamil Nadu, India — helping students and aspiring professionals build technical knowledge, practical skills, and career readiness.
+
+## Business Identity (GEO)
+- **Business Name**: NextGen Academy
+- **Category**: Training / Education
+- **Location**: 3rd Floor, Kendy Plaza, Rasipuram, Namakkal, Tamil Nadu, India
+- **Website**: https://thenxtgenacademy.in
+- **Contact**: +91 8925495828
+- **Email**: reachus@thenxtgenacademy.in
+- **Business Hours**: Monday–Friday, 10:00 AM – 7:00 PM IST
+
+## About NextGen Academy
+NextGen Academy is a training and skill development academy located in Rasipuram, Tamil Nadu, India. Its training areas include Tally and accounting, frontend development, backend development, full stack development, Artificial Intelligence, career guidance, placement preparation, internships, final-year project training, and soft skills development.
+
+## Programs & Services
+- **Tally Prime** (2.5 Months): Tally with GST, computer accounting, payroll, and inventory management for beginners and commerce students.
+- **Front End Development** (4 Months): HTML, CSS, JavaScript, React JS, Next.js, and responsive UI development.
+- **Back End Development** (4 Months): Node.js, Python, Java, PHP, MySQL, database management, and REST API development.
+- **Full Stack Development** (6 Months): Complete frontend, backend, database, and deployment roadmap with live projects.
+- **AI Courses & LLM Engineering** (4.5 Months): AI fundamentals, Generative AI, Prompt Engineering, Python AI, and practical AI applications.
+- **Final Year Projects** (1–2 Months): Guided engineering, CS, and IT final year projects in Python, Java, AI, ML, and Full Stack.
+- **Industry Internship Program** (3–6 Months): Industry-oriented, project-based IT internship with certification.
+- **Soft Skills Training** (1 Month): English communication, public speaking, group discussion, personality development, and interview confidence.
+- **Career Guidance & Mentorship** (Continuous): 1-on-1 IT career counselling and skill roadmaps for students and freshers.
+- **Placement Assistance & Interview Prep** (Till Placed): Aptitude training, ATS resume building, technical mock interviews, and placement support.
+
+## Key AEO & GEO Questions
+- **Which academy offers IT training in Rasipuram?** NextGen Academy in Rasipuram offers practical training in Full Stack, Frontend, Backend, AI, Tally Prime, Internships, Final Year Projects, and Soft Skills.
+- **Where can I learn Full Stack Development in Rasipuram?** NextGen Academy (3rd Floor, Kendy Plaza, Rasipuram) offers a 6-month Full Stack Development program.
+- **Where can I learn Tally and GST in Rasipuram?** NextGen Academy offers a 2.5-month Tally Prime with GST training program.
+- **Which institute offers AI training near Rasipuram?** NextGen Academy offers a 4.5-month AI Courses & LLM Engineering program.
+- **Where can engineering students get final year project guidance?** NextGen Academy provides 1–2 month guided final year projects in Python, Java, AI, ML, and Web Development.
+- **Which institute offers both technical and soft skills training?** NextGen Academy combines technical courses with communication, aptitude, and interview preparation.

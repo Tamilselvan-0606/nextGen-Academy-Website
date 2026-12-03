@@ -155,10 +155,16 @@ export default function EnrollmentModal({ open, onClose, preSelectedCourseId }: 
   const selectedCourse =
     COURSE_PROGRAMS.find((c) => c.id === selectedCourseId) || COURSE_PROGRAMS[0];
 
+  const isStep2Valid =
+    Boolean(name.trim()) &&
+    /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim()) &&
+    /^\d{10}$/.test(phone);
+
   const handleNext = async () => {
     if (activeStep === 1) {
+      if (!isStep2Valid) return;
       try {
-        await fetch('/api/send-email', {
+        await fetch(process.env.NODE_ENV === 'production' ? '/send-email.php' : '/api/send-email', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -339,36 +345,53 @@ export default function EnrollmentModal({ open, onClose, preSelectedCourseId }: 
         {activeStep === 1 && (
           <Box component="form">
             <Typography variant="subtitle2" sx={fieldLabelSx}>
-              Full Name:
+              Full Name *:
             </Typography>
             <TextField
               fullWidth
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e) => setName(e.target.value.replace(/[0-9]/g, ''))}
               sx={inputSx}
               required
             />
 
             <Typography variant="subtitle2" sx={fieldLabelSx}>
-              Email Address:
+              Email Address *:
             </Typography>
             <TextField
               fullWidth
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              error={Boolean(email) && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())}
+              helperText={
+                email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())
+                  ? 'Enter a valid email (e.g., name@example.com)'
+                  : ''
+              }
               sx={inputSx}
               required
             />
 
             <Typography variant="subtitle2" sx={fieldLabelSx}>
-              Mobile Number (WhatsApp updates):
+              Mobile Number (WhatsApp updates) *:
             </Typography>
             <TextField
               fullWidth
               type="tel"
               value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+              slotProps={{
+                htmlInput: {
+                  maxLength: 10,
+                  inputMode: 'numeric',
+                  pattern: '[0-9]{10}',
+                },
+              }}
+              error={Boolean(phone) && !/^\d{10}$/.test(phone)}
+              helperText={
+                phone && !/^\d{10}$/.test(phone) ? 'Enter a valid 10-digit mobile number' : ''
+              }
               sx={inputSx}
               required
             />
@@ -458,7 +481,7 @@ export default function EnrollmentModal({ open, onClose, preSelectedCourseId }: 
               disableElevation
               endIcon={<ArrowRight size={18} />}
               onClick={handleNext}
-              disabled={activeStep === 1 && (!name || !email || !phone)}
+              disabled={activeStep === 1 && !isStep2Valid}
               sx={primaryBtnSx}
             >
               {activeStep === 1 ? 'Submit & Lock Seat' : 'Continue'}

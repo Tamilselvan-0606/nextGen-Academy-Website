@@ -42,7 +42,7 @@ export default function Footer() {
       <Container maxWidth="xl" sx={{ px: { xs: 3, sm: 6, md: 10, lg: 12 }, position: 'relative', zIndex: 1 }}>
         <Grid container spacing={{ xs: 4, md: 5, lg: 6 }} sx={{ mb: 7 }}>
           {/* Brand Column */}
-          <Grid size={{ xs: 12, lg: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Box
               component="a"
               href="#"
@@ -158,7 +158,7 @@ export default function Footer() {
           </Grid>
 
           {/* Programs Column */}
-          <Grid size={{ xs: 6, sm: 4, lg: 2 }}>
+          <Grid size={{ xs: 6, sm: 4, md: 2.5, lg: 2 }}>
             <Typography
               variant="subtitle1"
               sx={{
@@ -212,7 +212,7 @@ export default function Footer() {
           </Grid>
 
           {/* Quick Links Column */}
-          <Grid size={{ xs: 6, sm: 4, lg: 2 }}>
+          <Grid size={{ xs: 6, sm: 4, md: 2.5, lg: 2 }}>
             <Typography
               variant="subtitle1"
               sx={{
@@ -263,7 +263,7 @@ export default function Footer() {
           </Grid>
 
           {/* Contact Details Column */}
-          <Grid size={{ xs: 12, sm: 6, lg: 3.5 }}>
+          <Grid size={{ xs: 12, sm: 4, md: 3, lg: 3.5 }}>
             <Typography
               variant="subtitle1"
               sx={{

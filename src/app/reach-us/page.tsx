@@ -79,8 +79,20 @@ export default function ReachUsPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError('');
+
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    if (!emailRegex.test(email.trim())) {
+      setSubmitError('Please enter a valid email address (e.g., name@example.com).');
+      return;
+    }
+
+    if (!/^\d{10}$/.test(phone)) {
+      setSubmitError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
     try {
-      const res = await fetch('/api/send-email', {
+      const res = await fetch(process.env.NODE_ENV === 'production' ? '/send-email.php' : '/api/send-email', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -373,7 +385,7 @@ export default function ReachUsPage() {
                     >
                       <Mail size={18} />
                     </Box>
-                    <Box>
+                    <Box sx={{ minWidth: 0 }}>
                       <Typography
                         variant="caption"
                         sx={{
@@ -389,7 +401,13 @@ export default function ReachUsPage() {
                       </Typography>
                       <Typography
                         variant="body2"
-                        sx={{ fontFamily: FONT_FAMILY, fontWeight: 600, color: '#0B2471' }}
+                        sx={{
+                          fontFamily: FONT_FAMILY,
+                          fontWeight: 600,
+                          color: '#0B2471',
+                          overflowWrap: 'anywhere',
+                          wordBreak: 'break-word',
+                        }}
                       >
                         reachus@thenxtgenacademy.in
                       </Typography>
@@ -632,7 +650,7 @@ export default function ReachUsPage() {
                       <TextField
                         fullWidth
                         value={fullName}
-                        onChange={(e) => setFullName(e.target.value)}
+                        onChange={(e) => setFullName(e.target.value.replace(/[0-9]/g, ''))}
                         required
                         sx={inputSx}
                       />
@@ -647,6 +665,12 @@ export default function ReachUsPage() {
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                        error={Boolean(email) && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())}
+                        helperText={
+                          email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email.trim())
+                            ? 'Enter a valid email (e.g., name@example.com)'
+                            : ''
+                        }
                         required
                         sx={inputSx}
                       />
@@ -660,7 +684,18 @@ export default function ReachUsPage() {
                         fullWidth
                         type="tel"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                        slotProps={{
+                          htmlInput: {
+                            maxLength: 10,
+                            inputMode: 'numeric',
+                            pattern: '[0-9]{10}',
+                          },
+                        }}
+                        error={Boolean(phone) && !/^\d{10}$/.test(phone)}
+                        helperText={
+                          phone && !/^\d{10}$/.test(phone) ? 'Enter a valid 10-digit mobile number' : ''
+                        }
                         required
                         sx={inputSx}
                       />

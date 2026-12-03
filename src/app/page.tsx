@@ -27,7 +27,7 @@ export default function Home() {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', overflowX: 'hidden' }}>
       {/* Sticky Header Navbar */}
       <Navbar onOpenEnrollModal={handleOpenEnroll} />
 
