@@ -273,6 +273,18 @@ function scrollTrackToSlide(el: HTMLDivElement | null, dotIndex: number) {
   });
 }
 
+function scrollTrackNextCard(el: HTMLDivElement | null) {
+  if (!el) return;
+  const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+  const firstCard = el.firstElementChild as HTMLElement | null;
+  const step = firstCard ? firstCard.offsetWidth + 24 : el.clientWidth;
+  const nextLeft = el.scrollLeft + step;
+  el.scrollTo({
+    left: nextLeft >= maxScroll - 8 ? 0 : nextLeft,
+    behavior: 'smooth',
+  });
+}
+
 export default function CoursesSection({ onOpenEnrollModal }: CoursesSectionProps) {
   const [detailProgram, setDetailProgram] = useState<CourseProgram | null>(null);
   const [activeDot, setActiveDot] = useState(0);
@@ -290,8 +302,13 @@ export default function CoursesSection({ onOpenEnrollModal }: CoursesSectionProp
   useEffect(() => {
     if (isPaused || isModalOpen) return;
     const timer = setInterval(() => {
+      const el = trackRef.current;
+      if (el && el.clientWidth < 900) {
+        scrollTrackNextCard(el);
+        return;
+      }
       const next = (activeDotRef.current + 1) % TOTAL_DOTS;
-      scrollTrackToSlide(trackRef.current, next);
+      scrollTrackToSlide(el, next);
       activeDotRef.current = next;
       setActiveDot(next);
     }, 3500);
@@ -397,8 +414,12 @@ export default function CoursesSection({ onOpenEnrollModal }: CoursesSectionProp
           <Box
             ref={trackRef}
             onScroll={handleTrackScroll}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') setIsPaused(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType !== 'touch') setIsPaused(false);
+            }}
             sx={{
               display: 'flex',
               gap: 3,
@@ -597,8 +618,12 @@ export default function CoursesSection({ onOpenEnrollModal }: CoursesSectionProp
 
           {/* 3 Centered Pagination Dots */}
           <Box
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
+            onPointerEnter={(e) => {
+              if (e.pointerType !== 'touch') setIsPaused(true);
+            }}
+            onPointerLeave={(e) => {
+              if (e.pointerType !== 'touch') setIsPaused(false);
+            }}
             sx={{
               display: 'flex',
               justifyContent: 'center',

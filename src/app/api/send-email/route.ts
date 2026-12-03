@@ -32,12 +32,23 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const smtpUser = process.env.SMTP_USER || 'yaadevteam@gmail.com';
-    const smtpPass = process.env.SMTP_PASS || 'tdju azpi pofh rdfg';
+    const smtpHost = process.env.SMTP_HOST || 'mail.thenxtgenacademy.in';
+    const smtpPort = Number(process.env.SMTP_PORT || 465);
+    const smtpUser = process.env.SMTP_USER || 'reachus@thenxtgenacademy.in';
+    const smtpPass = process.env.SMTP_PASS;
     const toAddress = process.env.MAIL_TO || 'reachus@thenxtgenacademy.in';
 
+    if (!smtpPass) {
+      return NextResponse.json(
+        { error: 'SMTP_PASS is not configured on the server.' },
+        { status: 500 }
+      );
+    }
+
     const transporter = nodemailer.createTransport({
-      service: 'gmail',
+      host: smtpHost,
+      port: smtpPort,
+      secure: smtpPort === 465,
       auth: {
         user: smtpUser,
         pass: smtpPass,

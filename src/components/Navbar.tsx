@@ -147,8 +147,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
             </Box>
 
             {/* Desktop Navigation Links with Framer Motion Sliding Transition */}
-            {!isMobile && (
-              <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, ml: 'auto' }}>
+            <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5, ml: 'auto' }}>
                 {navLinks.map((link) => {
                   const isActive = activeHash === link.href;
                   return (
@@ -160,9 +159,10 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                           position: 'relative',
                           zIndex: 2,
                           color: isActive ? '#FACC15' : '#FFFFFF',
-                          fontSize: '0.925rem',
+                          fontSize: { md: '0.84rem', lg: '0.925rem' },
                           fontWeight: isActive ? 800 : 500,
-                          px: 1.8,
+                          whiteSpace: 'nowrap',
+                          px: { md: 1.1, lg: 1.8 },
                           py: 0.8,
                           borderRadius: '8px',
                           transition: 'color 0.25s ease',
@@ -172,6 +172,7 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                           '&:hover': {
                             color: '#FACC15',
                             backgroundColor: 'transparent',
+                            boxShadow: 'none',
                           },
                         }}
                       >
@@ -214,19 +215,23 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                   );
                 })}
               </Box>
-            )}
 
             {/* Right Action CTAs */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+            <Box sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center', gap: 1.5, ml: 'auto' }}>
               {/* Mobile Drawer Toggle */}
-              {isMobile && (
-                <IconButton
+              <IconButton
+                  aria-label="Open navigation menu"
                   onClick={() => setDrawerOpen(true)}
-                  sx={{ color: '#0B2471' }}
+                  sx={{
+                    color: '#FFFFFF',
+                    '&:hover': {
+                      color: '#bd9c18',
+                      backgroundColor: 'rgba(255, 255, 255, 0.08)',
+                    },
+                  }}
                 >
                   <MenuIcon size={26} />
                 </IconButton>
-              )}
             </Box>
           </Toolbar>
         </Container>
@@ -240,23 +245,44 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
         slotProps={{
           paper: {
             sx: {
-              width: 300,
-              backgroundColor: theme.palette.background.paper,
+              width: { xs: 280, sm: 300 },
+              backgroundColor: '#1a1a1a',
+              color: '#FFFFFF',
+              borderLeft: '1px solid rgba(255, 255, 255, 0.08)',
               p: 3,
             },
           },
         }}
       >
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3 }}>
-          <Typography variant="h6" sx={{ fontWeight: 700 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            pb: 2,
+            mb: 2,
+            borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
+          }}
+        >
+          <Typography variant="h6" sx={{ fontWeight: 700, color: '#FFFFFF', fontSize: '1.05rem' }}>
             NextGen Navigation
           </Typography>
-          <IconButton onClick={() => setDrawerOpen(false)}>
-            <CloseIcon size={24} />
+          <IconButton
+            aria-label="Close navigation menu"
+            onClick={() => setDrawerOpen(false)}
+            sx={{
+              color: '#FFFFFF',
+              '&:hover': {
+                color: '#bd9c18',
+                backgroundColor: 'rgba(255, 255, 255, 0.08)',
+              },
+            }}
+          >
+            <CloseIcon size={22} />
           </IconButton>
         </Box>
 
-        <List>
+        <List disablePadding>
           {navLinks.map((link) => {
             const isActive = activeHash === link.href;
             return (
@@ -269,18 +295,38 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
                     setDrawerOpen(false);
                   }}
                   sx={{
-                    borderRadius: 2,
-                    backgroundColor: isActive ? 'rgba(255, 204, 51, 0.12)' : 'transparent',
-                    border: isActive ? '1px solid rgba(255, 204, 51, 0.3)' : '1px solid transparent',
+                    borderRadius: '10px',
+                    py: 1.1,
+                    px: 2,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 1.2,
+                    backgroundColor: 'transparent',
+                    transition: 'background-color 0.2s ease',
+                    '&:hover': {
+                      backgroundColor: 'rgba(255, 255, 255, 0.06)',
+                    },
                   }}
                 >
+                  {isActive && (
+                    <Box
+                      sx={{
+                        width: 6,
+                        height: 6,
+                        borderRadius: '50%',
+                        backgroundColor: '#bd9c18',
+                        flexShrink: 0,
+                      }}
+                    />
+                  )}
                   <ListItemText
                     primary={link.name}
                     slotProps={{
                       primary: {
                         sx: {
-                          fontWeight: isActive ? 800 : 600,
-                          color: isActive ? '#FFCC33' : theme.palette.text.primary,
+                          fontWeight: isActive ? 700 : 500,
+                          fontSize: '0.95rem',
+                          color: isActive ? '#bd9c18' : '#FFFFFF',
                         },
                       },
                     }}
@@ -290,21 +336,6 @@ export default function Navbar({ onOpenEnrollModal }: NavbarProps) {
             );
           })}
         </List>
-
-        <Box sx={{ mt: 4 }}>
-          <Button
-            fullWidth
-            variant="contained"
-            color="primary"
-            startIcon={<Rocket size={18} />}
-            onClick={() => {
-              setDrawerOpen(false);
-              onOpenEnrollModal();
-            }}
-          >
-            Apply Now
-          </Button>
-        </Box>
       </Drawer>
 
       {/* Course Search Modal */}
